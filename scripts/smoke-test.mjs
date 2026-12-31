@@ -68,17 +68,34 @@ const browser = await chromium.launch(launchOptions);
   await page.waitForTimeout(900);
 
   const resultState = await page.evaluate(() => {
-    const message = document.querySelector("#resultMessage").getBoundingClientRect();
+    const poster = document.querySelector(".scroll-wrap").getBoundingClientRect();
     return {
       hasTitle: Boolean(document.querySelector("#resultTitle")),
       headerText: document.querySelector(".result-header").innerText.trim(),
-      messageBottom: Math.round(message.bottom),
-      titleText: document.querySelector("#resultBlessingTitle").textContent,
+      badgeTexts: [...document.querySelectorAll(".result-badges > span")].map((el) => el.textContent),
+      hasTextDescription: Boolean(
+        document.querySelector("#resultMessage") ||
+          document.querySelector("#resultBlessingTitle") ||
+          document.querySelector(".scene-details") ||
+          document.querySelector("#resultCategory"),
+      ),
+      posterTop: Math.round(poster.top),
+      posterBottom: Math.round(poster.bottom),
+      posterWidth: Math.round(poster.width),
       imageSrc: document.querySelector("#resultImage").src,
     };
   });
   check("结果页顶部无“这支签，归你了”", !resultState.hasTitle && resultState.headerText === "×", `header=${JSON.stringify(resultState.headerText)}`);
-  check("375×667 首屏完整显示签文", resultState.messageBottom < 560, `messageBottom=${resultState.messageBottom}`);
+  check(
+    "结果页只保留收藏签名+签等两枚徽章，无签文文字描述",
+    resultState.badgeTexts.length === 2 && !resultState.hasTextDescription,
+    JSON.stringify(resultState.badgeTexts),
+  );
+  check(
+    "375×667 首屏完整显示整张签图",
+    resultState.posterTop >= 0 && resultState.posterBottom <= 667 && resultState.posterWidth >= 200,
+    `poster ${resultState.posterTop}-${resultState.posterBottom}, w=${resultState.posterWidth}`,
+  );
 
   const fortuneId = (resultState.imageSrc.match(/(\d{2})\.jpg/) || [])[1];
   const cardStatus = await page.evaluate(async (id) => {

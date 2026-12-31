@@ -41,11 +41,6 @@ const elements = {
   resultImage: document.querySelector("#resultImage"),
   resultCollectionName: document.querySelector("#resultCollectionName"),
   resultTier: document.querySelector("#resultTier"),
-  resultCategory: document.querySelector("#resultCategory"),
-  resultScene: document.querySelector("#resultScene"),
-  resultSceneNames: document.querySelector("#resultSceneNames"),
-  resultBlessingTitle: document.querySelector("#resultBlessingTitle"),
-  resultMessage: document.querySelector("#resultMessage"),
   resultActions: document.querySelector(".result-actions"),
   posterPersonal: document.querySelector("#posterPersonal"),
   shareCardButton: document.querySelector("#shareCardButton"),
@@ -317,12 +312,7 @@ function openResult(fortune, options = {}) {
   elements.resultImage.alt = `${sceneInfo.name}「${fortune.name}」2027 羊年好运签`;
   elements.resultCollectionName.textContent = sceneInfo.name;
   elements.resultCollectionName.className = `collection-name-badge ${sceneInfo.className}`;
-  elements.resultScene.textContent = `${sceneInfo.scene}签`;
-  elements.resultSceneNames.textContent = sceneInfo.names.join(" · ");
   elements.resultTier.textContent = fortune.tier;
-  elements.resultCategory.textContent = sceneInfo.scene;
-  elements.resultBlessingTitle.textContent = fortune.name;
-  elements.resultMessage.textContent = fortune.message;
   elements.actionFeedback.textContent = "";
   renderPersonalLine(elements.posterPersonal, personalPhrase());
 

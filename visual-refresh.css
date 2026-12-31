@@ -3104,3 +3104,65 @@ body {
   width: 100%;
   height: auto;
 }
+
+/* ===== v54：结果页极简展示（只保留两枚徽章 + 两个按钮 + 整张签图） ===== */
+/* 去掉文字描述后，让整张签图在手机首屏内完整显示；不同屏幕高度按 16:9 比例自适应缩放 */
+@media (max-width: 620px) {
+  .result-shell {
+    padding-top: 8px;
+  }
+
+  .result-layout {
+    gap: 10px;
+  }
+
+  .result-fortune {
+    gap: 8px;
+  }
+
+  .result-fortune .result-badges {
+    margin: 0;
+  }
+
+  .result-fortune .result-actions {
+    margin-top: 0;
+  }
+
+  .result-fortune .action-feedback:empty {
+    display: none;
+  }
+
+  .scroll-wrap {
+    /* 签图卡片 = 图片(高=宽×1535/864) + 上下签轴(46px) + 「也送给你」页脚(约 72px)；
+       这里按首屏剩余高度反推宽度，保证整张签图（含页脚）完整落在首屏内 */
+    width: min(calc(100vw - 18px), calc((100vh - 236px) * 0.5625 + 20px));
+    width: min(calc(100vw - 18px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), calc((100dvh - 236px - env(safe-area-inset-bottom, 0px)) * 0.5625 + 20px));
+    max-width: 400px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+}
+
+@media (min-width: 921px) {
+  .result-badges {
+    margin-bottom: 18px;
+  }
+}
+
+/* 保证手机上「保存 / 分享好运签」两列并排时不出现省略号 */
+@media (max-width: 620px) {
+  .result-actions:not(.is-pinned) #shareCardButton,
+  .result-actions:not(.is-pinned) #copyBlessingButton {
+    gap: 4px;
+    padding: 0 6px;
+  }
+
+  .result-actions:not(.is-pinned) #shareCardButton {
+    font-size: 0.9rem;
+  }
+
+  .result-actions:not(.is-pinned) #shareCardButton .ui-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
