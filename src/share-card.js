@@ -50,9 +50,8 @@ export function loadCanvasImage(source) {
 export async function createShareCardBlob({ canvas, fortune, sceneInfo, qrDataUrl }) {
   if (!fortune) throw new Error("还没有抽签结果");
   await document.fonts?.load('42px "Ma Shan Zheng"', "这支好运签，也送给你").catch(() => {});
-  const [sourceImage, logoImage, qrImage] = await Promise.all([
+  const [sourceImage, qrImage] = await Promise.all([
     loadCanvasImage(fortune.image),
-    loadCanvasImage("./assets/brand/qianmi-horizontal.png"),
     qrDataUrl ? loadCanvasImage(qrDataUrl) : Promise.resolve(null),
   ]);
   const width = 864;
@@ -73,7 +72,6 @@ export async function createShareCardBlob({ canvas, fortune, sceneInfo, qrDataUr
 
   context.fillStyle = "#efc269";
   context.fillRect(48, imageHeight + 18, width - 96, 2);
-  context.drawImage(logoImage, 48, imageHeight + 34, 160, 36);
   context.textAlign = "left";
   context.textBaseline = "middle";
 
@@ -86,7 +84,7 @@ export async function createShareCardBlob({ canvas, fortune, sceneInfo, qrDataUr
 
   context.fillStyle = "#fff8df";
   context.font = '400 44px "Ma Shan Zheng", "STKaiti", "KaiTi", "Microsoft YaHei", serif';
-  const headlineLines = wrapCanvasText(context, headline, 620, 2);
+  const headlineLines = wrapCanvasText(context, headline, 560, 2);
   const headlineStart = imageHeight + 151;
   headlineLines.forEach((line, index) => {
     context.fillText(line, 48, headlineStart + index * 50);
@@ -94,19 +92,21 @@ export async function createShareCardBlob({ canvas, fortune, sceneInfo, qrDataUr
 
   context.fillStyle = "rgba(255, 242, 211, .8)";
   context.font = '500 22px "Microsoft YaHei", "PingFang SC", sans-serif';
-  const sublines = wrapCanvasText(context, subline, 620, 1);
+  const sublines = wrapCanvasText(context, subline, 560, 1);
   context.fillText(sublines[0] || "", 48, imageHeight + 251);
 
   if (qrImage) {
-    const qrX = 706;
-    const qrY = imageHeight + 44;
+    // 右下角二维码放大（源图左上角已有品牌 Logo，页脚不再重复放 Logo）
+    const qrSize = 176;
+    const qrX = width - 48 - qrSize;
+    const qrY = imageHeight + 34;
     context.fillStyle = "#fff9ea";
-    context.fillRect(qrX, qrY, 112, 112);
-    context.drawImage(qrImage, qrX + 6, qrY + 6, 100, 100);
-    context.fillStyle = "rgba(255, 242, 211, .72)";
-    context.font = '600 17px "Microsoft YaHei", "PingFang SC", sans-serif';
+    context.fillRect(qrX, qrY, qrSize, qrSize);
+    context.drawImage(qrImage, qrX + 10, qrY + 10, qrSize - 20, qrSize - 20);
+    context.fillStyle = "rgba(255, 242, 211, .78)";
+    context.font = '600 19px "Microsoft YaHei", "PingFang SC", sans-serif';
     context.textAlign = "center";
-    context.fillText("扫码也来抽一支", qrX + 56, qrY + 136);
+    context.fillText("扫码也来抽一支", qrX + qrSize / 2, qrY + qrSize + 34);
   }
 
   return new Promise((resolve, reject) => {

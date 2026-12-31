@@ -5,11 +5,10 @@ import { FORTUNES as FORTUNE_DATA } from "./shared/fortunes.js";
 import { getSceneInfo } from "./src/scenes.js";
 import { createAnalytics } from "./src/analytics.js";
 import { createAudio } from "./src/audio.js";
-import { buildBlessingText, buildQrDataUrl, createShareCardBlob } from "./src/share-card.js";
+import { buildQrDataUrl, createShareCardBlob } from "./src/share-card.js";
 import {
   buildShareUrl,
   canUseNativeFileShare,
-  copyText,
   downloadBlob,
   isMobileViewport,
   isWeChatBrowser,
@@ -45,7 +44,6 @@ const elements = {
   posterPersonal: document.querySelector("#posterPersonal"),
   shareCardButton: document.querySelector("#shareCardButton"),
   shareCardLabel: document.querySelector("#shareCardLabel"),
-  copyBlessingButton: document.querySelector("#copyBlessingButton"),
   actionFeedback: document.querySelector("#actionFeedback"),
   shareQr: document.querySelector("#shareQr"),
   luckRelay: document.querySelector("#luckRelay"),
@@ -573,27 +571,6 @@ async function handleShareCard() {
   }
 }
 
-function blessingText() {
-  if (!currentFortune) return "";
-  return buildBlessingText({
-    fortune: currentFortune,
-    sceneInfo: getSceneInfo(currentFortune),
-    shareUrl: getShareUrl(),
-  });
-}
-
-async function handleCopyBlessing() {
-  try {
-    await copyText(blessingText());
-    const sent = recordShareSent();
-    elements.actionFeedback.textContent = `祝福语已复制，这是你送出的第 ${sent} 份好运`;
-    analytics.trackEvent("copy", { fortuneId: currentFortune.id, channel: "copy" });
-  } catch (error) {
-    console.error(error);
-    elements.actionFeedback.textContent = "没复制成功，长按文字手动复制一下";
-  }
-}
-
 function updateShareButtonLabel() {
   elements.shareCardLabel.textContent = isMobileViewport() ? "保存 / 分享好运签" : "保存好运签";
 }
@@ -691,18 +668,12 @@ document.addEventListener("visibilitychange", () => {
 
 elements.drawButton.addEventListener("click", startDraw);
 elements.closeResult.addEventListener("click", closeResult);
+// 「再抽一次」：直接关掉结果层并立刻开摇，让学员最快拿到下一支签（pickFortune 保证不与上一支重复）
 elements.drawAgainButton.addEventListener("click", () => {
   closeResult();
-  window.setTimeout(() => {
-    document.querySelector(".draw-stage")?.scrollIntoView({
-      behavior: reducedMotion.matches ? "auto" : "smooth",
-      block: "center",
-    });
-    elements.drawButton.focus({ preventScroll: true });
-  }, 100);
+  window.setTimeout(() => startDraw(), 120);
 });
 elements.shareCardButton.addEventListener("click", handleShareCard);
-elements.copyBlessingButton.addEventListener("click", handleCopyBlessing);
 elements.openCollection.addEventListener("click", openCollection);
 elements.closeCollection.addEventListener("click", () => closeCollection());
 elements.closeCollectionBackdrop.addEventListener("click", () => closeCollection());

@@ -68,7 +68,7 @@ for (const id of targetIds) {
     await page.click("#drawButton");
     await page.waitForSelector("#resultLayer.is-open", { timeout: 8000 });
     await page.waitForTimeout(900);
-    const title = await page.textContent("#resultBlessingTitle");
+    const title = await page.getAttribute("#resultImage", "alt");
     const downloadPromise = page.waitForEvent("download", { timeout: 20000 });
     await page.click("#shareCardButton");
     const download = await downloadPromise;

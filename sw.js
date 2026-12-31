@@ -1,11 +1,11 @@
-const CACHE_NAME = "ssq-blindbox-v54";
+const CACHE_NAME = "ssq-blindbox-v55";
 const MAX_DYNAMIC_ENTRIES = 96;
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=54",
-  "./visual-refresh.css?v=54",
-  "./app.js?v=54",
+  "./styles.css?v=55",
+  "./visual-refresh.css?v=55",
+  "./app.js?v=55",
   "./shared/fortunes.js",
   "./src/scenes.js",
   "./src/analytics.js",

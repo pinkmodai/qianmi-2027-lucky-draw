@@ -104,24 +104,31 @@ const browser = await chromium.launch(launchOptions);
   }, fortuneId);
   check("成品分享卡静态文件存在", cardStatus === 200, `assets/cards/${fortuneId}.jpg → ${cardStatus}`);
 
-  await page.click("#copyBlessingButton");
-  await page.waitForTimeout(400);
-  const copied = await page.evaluate(() => navigator.clipboard.readText());
-  check("复制祝福链接保留 sharecode", copied.includes(`sharecode=${SHARECODE}`), copied.split("抽一支：").pop());
+  // 分享链接逻辑（buildShareUrl 白名单保留 sharecode）
+  const shareUrlCheck = await page.evaluate(async () => {
+    const utils = await import("./src/utils.js");
+    return utils.buildShareUrl();
+  });
+  check("分享链接保留 sharecode", shareUrlCheck.includes(`sharecode=${SHARECODE}`), shareUrlCheck);
 
-  // 滚到底后关闭再抽：新结果必须回到顶部
+  // 「再抽一次」：直接关掉结果层并立刻开摇，换一支新签（不会与上一支重复），并回到顶部
   await page.evaluate(() => {
     const layer = document.querySelector("#resultLayer");
     layer.scrollTop = layer.scrollHeight;
   });
   await page.waitForTimeout(200);
-  await page.click("#closeResult");
-  await page.waitForTimeout(400);
-  await page.click("#drawButton");
+  await page.click("#drawAgainButton");
   await page.waitForSelector("#resultLayer.is-open", { timeout: 8000 });
   await page.waitForTimeout(600);
-  const scrollTop = await page.evaluate(() => document.querySelector("#resultLayer").scrollTop);
-  check("结果层再次打开时滚动复位", scrollTop === 0, `scrollTop=${scrollTop}`);
+  const again = await page.evaluate(() => ({
+    scrollTop: document.querySelector("#resultLayer").scrollTop,
+    imageSrc: document.querySelector("#resultImage").src,
+    copyGone: !document.querySelector("#copyBlessingButton"),
+    label: document.querySelector("#drawAgainButton").textContent.trim(),
+  }));
+  check("再抽一次直接开抽并换新签", again.imageSrc.split("/").pop() !== resultState.imageSrc.split("/").pop(), `old=${resultState.imageSrc.split("/").pop()} new=${again.imageSrc.split("/").pop()}`);
+  check("复制祝福已替换为再抽一次", again.copyGone && again.label.includes("再抽一次"), again.label);
+  check("结果层再次打开时滚动复位", again.scrollTop === 0, `scrollTop=${again.scrollTop}`);
   check("主链路无 JS 报错", errors.length === 0, errors.join(" | "));
   await context.close();
 }
