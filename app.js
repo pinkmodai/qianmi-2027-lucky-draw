@@ -399,7 +399,12 @@
   async function startBackgroundMusic({ useWebAudio = false } = {}) {
     const audio = elements.backgroundMusic;
     if (!audio || !state.soundEnabled) return;
-    if (backgroundMusicStarting && !useWebAudio) return;
+    if (backgroundMusicStarting) {
+      if (!useWebAudio) return;
+      backgroundMusicAttemptId += 1;
+      audio.pause();
+      backgroundMusicStarting = false;
+    }
     if (!audio.paused) {
       fadeBackgroundMusic(BACKGROUND_MUSIC_VOLUME);
       return;
