@@ -1,10 +1,10 @@
-const CACHE_NAME = "ssq-blindbox-v43";
+const CACHE_NAME = "ssq-blindbox-v44";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
-  "./visual-refresh.css",
-  "./app.js",
+  "./visual-refresh.css?v=44",
+  "./app.js?v=44",
   "./poster.html",
   "./poster.css",
   "./poster.js",
