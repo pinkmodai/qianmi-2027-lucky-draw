@@ -5,9 +5,22 @@
   "type": "module",
   "description": "钱米 AI 课堂 · 2027 羊年好运签自助抽签与匿名数据大屏",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "release": "node scripts/sync-release.mjs",
+    "cards": "node scripts/generate-share-cards.mjs",
+    "lint": "eslint . && stylelint \"*.css\"",
+    "test": "node --test tests/server.test.mjs",
+    "format": "prettier --write \"*.{js,mjs,json,html,css,md}\" \"src/**/*.js\" \"scripts/**/*.mjs\" \"tests/**/*.mjs\"",
+    "lint:css": "stylelint \"*.css\""
   },
   "engines": {
     "node": ">=22"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "stylelint": "^18.3.0"
   }
 }

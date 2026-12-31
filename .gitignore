@@ -1,5 +1,6 @@
 data/
 备份/
+发布物/在线发布/
 node_modules/
 .env
 .env.*
@@ -7,3 +8,5 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
+
+*.miora

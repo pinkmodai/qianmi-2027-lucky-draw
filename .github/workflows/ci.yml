@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dev dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Server API tests
+        run: npm test
+
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies and Chromium
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --no-save playwright@1.66.1 --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Run browser smoke test
+        run: |
+          PORT=4317 SSQ_DB_PATH=/tmp/ssq-smoke.sqlite node server.js > /tmp/ssq-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:4317/api/health > /dev/null && break; sleep 0.5; done
+          node scripts/smoke-test.mjs "http://127.0.0.1:4317/"

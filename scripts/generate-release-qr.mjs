@@ -6,7 +6,9 @@ import { deflateSync } from "node:zlib";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const url = process.argv[2] || "https://pinkmodai.github.io/qianmi-2027-lucky-draw/";
-const output = resolve(root, "发布物", "2027羊年上上签二维码.png");
+const output = process.argv[3]
+  ? resolve(process.argv[3])
+  : resolve(root, "发布物", "2027羊年上上签二维码.png");
 const qrcodeSource = readFileSync(resolve(root, "assets/vendor/qrcode.js"), "utf8");
 const qrcodeContext = { exports: {}, module: { exports: {} } };
 vm.runInNewContext(qrcodeSource, qrcodeContext, { filename: "qrcode.js" });

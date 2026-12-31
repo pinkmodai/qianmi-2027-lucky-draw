@@ -11,8 +11,10 @@
     <title>新年上上签 · 抽一支新年好运签</title>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./visual-refresh.css?v=47" />
+    <link rel="stylesheet" href="./styles.css?v=53" />
+    <link rel="stylesheet" href="./visual-refresh.css?v=53" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/MaShanZheng-subset.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/SmileySans-subset.woff2" />
   </head>
   <body>
     <div class="backdrop" aria-hidden="true">
@@ -54,6 +56,7 @@
             <path d="M10 12h4"></path>
           </svg>
           <span class="collection-btn-label">我的签匣</span>
+          <span class="collection-count" id="collectionCount" hidden>0</span>
         </button>
       </div>
     </header>
@@ -66,9 +69,7 @@
             新年来抽签
             <span>抽支上上签</span>
           </h1>
-          <p class="hero-lead">
-            点一下签筒，摇出你的 2027 好运签。抽到后可以保存图片，也能送给朋友，让 TA 也抽一支。
-          </p>
+          <p class="hero-lead">点一下，摇出你的 2027 好运签。</p>
           <ul class="feature-list" aria-label="体验特点">
             <li><span class="feature-icon">抽</span><span>点一下，摇出好运签</span></li>
             <li><span class="feature-icon">签</span><span>保存成自己的新年图片</span></li>
@@ -81,30 +82,210 @@
           <span class="floating-ornament ornament-one" aria-hidden="true">✦</span>
           <span class="floating-ornament ornament-two" aria-hidden="true">✧</span>
           <span class="floating-ornament ornament-three" aria-hidden="true">福</span>
-          <p class="stage-edition" aria-hidden="true">LUCKY MOMENT · NEW YEAR BLESSING</p>
+          <div class="luck-relay" id="luckRelay" hidden>
+            <span class="luck-relay-pulse" aria-hidden="true"></span>
+            <div class="luck-relay-copy">
+              <p class="luck-relay-main">
+                <span id="luckRelayMainCount">已有 <strong class="luck-relay-num" id="luckRelayPeople">0</strong> 位朋友抽到新年好运</span>
+                <span id="luckRelayMainZero" hidden>来做第一位抽新年好运签的人</span>
+              </p>
+              <p class="luck-relay-sub" id="luckRelaySubCount">
+                <strong class="luck-relay-times" id="luckRelayShares">0</strong> 位朋友把好运分享了出去
+              </p>
+              <p class="luck-relay-sub" id="luckRelaySubZero" hidden>你的好运，从这里开始传递</p>
+            </div>
+          </div>
           <div class="stage-spotlight" aria-hidden="true"></div>
 
           <div class="fortune-fan" aria-hidden="true">
-            <figure class="fan-card fan-one"><img src="./assets/fortune-final/01.jpg" alt="" /></figure>
-            <figure class="fan-card fan-two"><img src="./assets/fortune-final/08.jpg" alt="" /></figure>
-            <figure class="fan-card fan-three"><img src="./assets/fortune-final/16.jpg" alt="" /></figure>
-            <figure class="fan-card fan-four"><img src="./assets/fortune-final/20.jpg" alt="" /></figure>
-            <figure class="fan-card fan-five"><img src="./assets/fortune-final/32.jpg" alt="" /></figure>
-            <figure class="fan-card fan-six"><img src="./assets/fortune-final/36.jpg" alt="" /></figure>
+            <figure class="fan-card fan-one"><img src="./assets/fortune-thumb/01.webp" alt="" width="280" height="420" decoding="async" /></figure>
+            <figure class="fan-card fan-two"><img src="./assets/fortune-thumb/08.webp" alt="" width="280" height="420" decoding="async" /></figure>
+            <figure class="fan-card fan-three"><img src="./assets/fortune-thumb/16.webp" alt="" width="280" height="420" decoding="async" /></figure>
+            <figure class="fan-card fan-four"><img src="./assets/fortune-thumb/20.webp" alt="" width="280" height="420" decoding="async" /></figure>
+            <figure class="fan-card fan-five"><img src="./assets/fortune-thumb/32.webp" alt="" width="280" height="420" decoding="async" /></figure>
+            <figure class="fan-card fan-six"><img src="./assets/fortune-thumb/36.webp" alt="" width="280" height="420" decoding="async" /></figure>
           </div>
 
           <div class="fortune-machine" id="fortuneMachine" aria-hidden="true">
+            <svg class="machine-layer tube-back" viewBox="0 0 100 126" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="fxLacquer" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#240305" />
+                  <stop offset=".06" stop-color="#5d0a11" />
+                  <stop offset=".15" stop-color="#a1191f" />
+                  <stop offset=".24" stop-color="#c6272a" />
+                  <stop offset=".3" stop-color="#dd4139" />
+                  <stop offset=".335" stop-color="#f07a5f" />
+                  <stop offset=".37" stop-color="#d3342f" />
+                  <stop offset=".5" stop-color="#ac1b21" />
+                  <stop offset=".63" stop-color="#821018" />
+                  <stop offset=".78" stop-color="#53090f" />
+                  <stop offset=".92" stop-color="#350508" />
+                  <stop offset="1" stop-color="#220304" />
+                </linearGradient>
+                <linearGradient id="fxShade" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#140003" stop-opacity=".78" />
+                  <stop offset=".09" stop-color="#140003" stop-opacity=".34" />
+                  <stop offset=".26" stop-color="#140003" stop-opacity="0" />
+                  <stop offset=".7" stop-color="#140003" stop-opacity="0" />
+                  <stop offset=".88" stop-color="#140003" stop-opacity=".3" />
+                  <stop offset="1" stop-color="#140003" stop-opacity=".64" />
+                </linearGradient>
+                <linearGradient id="fxGold" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#6e3a0c" />
+                  <stop offset=".1" stop-color="#c98a34" />
+                  <stop offset=".24" stop-color="#ffe5a6" />
+                  <stop offset=".32" stop-color="#fffbe4" />
+                  <stop offset=".45" stop-color="#f0bd5e" />
+                  <stop offset=".62" stop-color="#bd7e2c" />
+                  <stop offset=".82" stop-color="#8a5015" />
+                  <stop offset="1" stop-color="#4f2808" />
+                </linearGradient>
+                <linearGradient id="fxRimBack" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#7c4310" />
+                  <stop offset=".18" stop-color="#e2a64c" />
+                  <stop offset=".3" stop-color="#ffe7ab" />
+                  <stop offset=".46" stop-color="#f2c069" />
+                  <stop offset=".66" stop-color="#b97a2a" />
+                  <stop offset=".86" stop-color="#7e4813" />
+                  <stop offset="1" stop-color="#4a2407" />
+                </linearGradient>
+                <radialGradient id="fxMouth" cx=".5" cy=".46" r=".6">
+                  <stop offset="0" stop-color="#0b0102" />
+                  <stop offset=".5" stop-color="#1c0205" />
+                  <stop offset=".82" stop-color="#42080d" />
+                  <stop offset="1" stop-color="#7a1118" />
+                </radialGradient>
+                <radialGradient id="fxGround" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#120001" stop-opacity=".82" />
+                  <stop offset=".55" stop-color="#1a0002" stop-opacity=".52" />
+                  <stop offset="1" stop-color="#1a0002" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="fxWarm" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#ffb14a" stop-opacity=".42" />
+                  <stop offset=".6" stop-color="#ff8a3a" stop-opacity=".14" />
+                  <stop offset="1" stop-color="#ff8a3a" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="fxSpec" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#fff3e2" stop-opacity="0" />
+                  <stop offset=".45" stop-color="#fff3e2" stop-opacity=".2" />
+                  <stop offset="1" stop-color="#fff3e2" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="fxRimLight" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#ff9a4a" stop-opacity="0" />
+                  <stop offset=".5" stop-color="#ffb463" stop-opacity=".26" />
+                  <stop offset="1" stop-color="#ff9a4a" stop-opacity="0" />
+                </linearGradient>
+                <radialGradient id="fxBead" cx=".34" cy=".28" r=".78">
+                  <stop offset="0" stop-color="#fffbe8" />
+                  <stop offset=".28" stop-color="#ffe29c" />
+                  <stop offset=".6" stop-color="#e6a845" />
+                  <stop offset=".86" stop-color="#a9671f" />
+                  <stop offset="1" stop-color="#6b3a0b" />
+                </radialGradient>
+                <pattern id="fxMeander" width="5.2" height="4.4" patternUnits="userSpaceOnUse">
+                  <path d="M 0 3.9 H 4.15 V 0.5 H 1.1 V 2.75 H 2.95 V 1.6 H 2" fill="none" stroke="#ffe3a0" stroke-width=".58" stroke-linecap="square" stroke-linejoin="miter" />
+                </pattern>
+                <filter id="fxGilt" x="-4%" y="-25%" width="108%" height="150%" color-interpolation-filters="sRGB">
+                  <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="11" result="noise" />
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.05" xChannelSelector="R" yChannelSelector="G" />
+                </filter>
+                <clipPath id="fxBodyClip">
+                  <path d="M 8.5 55 A 41.5 8.3 0 0 1 91.5 55 L 87.5 108 A 37.5 7.5 0 0 1 12.5 108 Z" />
+                </clipPath>
+              </defs>
+
+              <!-- ① 落地影 + 暖反光 -->
+              <ellipse cx="50" cy="118.8" rx="46" ry="6.4" fill="url(#fxGround)" />
+              <ellipse cx="48.6" cy="116.8" rx="31" ry="3.4" fill="url(#fxWarm)" />
+
+              <!-- ③ 圆柱漆面筒身 -->
+              <path d="M 8.5 55 A 41.5 8.3 0 0 1 91.5 55 L 87.5 108 A 37.5 7.5 0 0 1 12.5 108 Z" fill="url(#fxLacquer)" />
+
+              <g clip-path="url(#fxBodyClip)">
+                <rect x="6" y="45" width="88" height="73" fill="url(#fxShade)" />
+                <!-- 描金回纹带 -->
+                <g class="gilt-band">
+                  <path d="M 8.97 61.2 A 41.03 8.21 0 0 0 91.03 61.2 L 90.63 66.58 A 40.63 8.13 0 0 1 9.37 66.58 Z" fill="#3a0509" />
+                  <path d="M 8.97 61.2 A 41.03 8.21 0 0 0 91.03 61.2 L 90.63 66.58 A 40.63 8.13 0 0 1 9.37 66.58 Z" fill="url(#fxMeander)" opacity=".8" />
+                </g>
+                <!-- 描金线 -->
+                <path d="M 8.81 59.06 A 41.19 8.24 0 0 0 91.19 59.06" fill="none" stroke="url(#fxGold)" stroke-width="1.05" />
+                <path d="M 9.49 68.1 A 40.51 8.1 0 0 0 90.51 68.1" fill="none" stroke="url(#fxGold)" stroke-width=".8" />
+                <path d="M 11.89 99.98 A 38.11 7.62 0 0 0 88.11 99.98" fill="none" stroke="url(#fxGold)" stroke-width=".9" />
+                <!-- 漆面高光 -->
+                <rect x="27.1" y="56" width="6.6" height="60" fill="url(#fxSpec)" />
+                <rect x="29.9" y="56" width="1.7" height="60" rx=".85" fill="#fff0dd" opacity=".36" />
+                <!-- 右侧轮廓光 -->
+                <rect x="84.4" y="56" width="2.6" height="60" fill="url(#fxRimLight)" />
+                <!-- 底缘暖反光 -->
+                <path d="M 14.5 106.2 A 37.5 7.5 0 0 0 85.5 106.2" fill="none" stroke="#ffb260" stroke-opacity=".34" stroke-width="1.2" />
+              </g>
+
+              <!-- ④ 口沿三层：后沿 → 内壁暗腔 → 沿口反光 -->
+              <path d="M 6 55 A 44 10 0 0 1 94 55 L 89.4 55 A 39.4 7.3 0 0 0 10.6 55 Z" fill="url(#fxRimBack)" />
+              <ellipse cx="50" cy="55" rx="39.4" ry="7.3" fill="url(#fxMouth)" />
+              <path d="M 11.4 54.4 A 39.4 7.3 0 0 1 88.6 54.4" fill="none" stroke="#ffbe72" stroke-opacity=".42" stroke-width=".7" />
+
+              <!-- ⑤ 双股扭结绳 + 金珠 + 垂穗 -->
+              <g class="tassel-group">
+                <path d="M 80 51.4 C 86 51.2 92.4 53 94.6 58.2 C 95.2 60 95.6 61.6 95.6 64 L 95.6 78.8" fill="none" stroke="#4d1a05" stroke-width="3.1" stroke-linecap="round" />
+                <path d="M 80.6 51.5 C 86 51.4 91.6 53.1 93.8 57.7 C 94.6 59.4 95.2 61 95.5 63.4" fill="none" stroke="#f0bd5e" stroke-width=".8" stroke-linecap="round" />
+                <path d="M 95.6 63.2 q 1.25 1.8 0 3.6 q -1.25 1.8 0 3.6 q 1.25 1.8 0 3.6 q -1.25 1.8 0 3.6" fill="none" stroke="#ffd88a" stroke-width=".8" stroke-linecap="round" />
+                <path d="M 95.6 63.2 q -1.25 1.8 0 3.6 q 1.25 1.8 0 3.6 q -1.25 1.8 0 3.6 q 1.25 1.8 0 3.6" fill="none" stroke="#d08a2e" stroke-width=".74" stroke-linecap="round" />
+                <!-- 金珠 -->
+                <ellipse cx="95.6" cy="79" rx="1.5" ry=".9" fill="#e0a144" />
+                <circle cx="95.6" cy="81.8" r="2.75" fill="url(#fxBead)" stroke="#5f3309" stroke-opacity=".45" stroke-width=".3" />
+                <!-- 穗头 + 垂穗 -->
+                <rect x="93.3" y="84.2" width="4.6" height="2.6" rx="1" fill="#e8ae4e" stroke="#6b3709" stroke-opacity=".4" stroke-width=".25" />
+                <path d="M 93.9 86.6 Q 93.1 96 92.8 105.2" fill="none" stroke="#ffe3a0" stroke-width=".82" stroke-linecap="round" />
+                <path d="M 94.75 86.7 Q 94.2 96.4 94.1 106.6" fill="none" stroke="#e9b054" stroke-width=".82" stroke-linecap="round" />
+                <path d="M 95.6 86.8 L 95.6 107.2" fill="none" stroke="#c9862f" stroke-width=".82" stroke-linecap="round" />
+                <path d="M 96.45 86.7 Q 97 96.4 97.1 106.6" fill="none" stroke="#ffd98a" stroke-width=".82" stroke-linecap="round" />
+                <path d="M 97.3 86.6 Q 98.1 96 98.4 105.2" fill="none" stroke="#d99a3e" stroke-width=".82" stroke-linecap="round" />
+              </g>
+            </svg>
+
             <div class="sticks">
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
             </div>
-            <div class="canister-lip"></div>
-            <div class="canister">
-              <span class="canister-knot"></span>
-              <span class="canister-seal">福</span>
-              <span class="canister-year">2027</span>
-              <span class="canister-pattern pattern-top">好运</span>
-              <span class="canister-pattern pattern-bottom">上上签</span>
-            </div>
+
+            <svg class="machine-layer tube-front" viewBox="0 0 100 126" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="fxLip" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#6a3609" />
+                  <stop offset=".08" stop-color="#cf9138" />
+                  <stop offset=".2" stop-color="#ffe6a8" />
+                  <stop offset=".3" stop-color="#fff7d6" />
+                  <stop offset=".42" stop-color="#f2c167" />
+                  <stop offset=".56" stop-color="#d3963c" />
+                  <stop offset=".74" stop-color="#a2661f" />
+                  <stop offset=".9" stop-color="#733d0d" />
+                  <stop offset="1" stop-color="#512706" />
+                </linearGradient>
+                <linearGradient id="fxLipHi" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#fffbea" stop-opacity="0" />
+                  <stop offset=".14" stop-color="#fffbea" stop-opacity=".55" />
+                  <stop offset=".26" stop-color="#fffdf2" stop-opacity=".98" />
+                  <stop offset=".4" stop-color="#ffecc0" stop-opacity=".6" />
+                  <stop offset=".6" stop-color="#ffd792" stop-opacity=".16" />
+                  <stop offset=".82" stop-color="#ffd792" stop-opacity="0" />
+                </linearGradient>
+                <radialGradient id="fxMouthGlow" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#fff1c8" stop-opacity=".95" />
+                  <stop offset=".45" stop-color="#ffc35e" stop-opacity=".55" />
+                  <stop offset="1" stop-color="#ff9a3a" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse class="mouth-glow" cx="50" cy="53" rx="38" ry="9" fill="url(#fxMouthGlow)" />
+              <path class="lip-ring" d="M 6 55 A 44 10 0 0 0 94 55 L 89.4 55 A 39.4 7.3 0 0 1 10.6 55 Z" fill="url(#fxLip)" stroke="#4a2208" stroke-opacity=".5" stroke-width=".28" />
+              <path class="lip-hi" d="M 7.6 54.9 A 42.4 9.2 0 0 0 92.4 54.9" fill="none" stroke="url(#fxLipHi)" stroke-width="1.25" stroke-linecap="round" />
+              <path class="lip-glint" d="M 7.4 57.2 A 42.9 9.6 0 0 0 92.6 57.2" fill="none" stroke="#fff6de" stroke-width="1.5" stroke-linecap="round" pathLength="100" stroke-dasharray="15 85" stroke-dashoffset="104" opacity="0" />
+            </svg>
+
+            <span class="machine-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="canister-seal">福</span>
+            <span class="canister-year">2027</span>
           </div>
           <div class="stage-marquee" aria-hidden="true">
             <span>GOOD FORTUNE · NEW YEAR BLESSING · GOOD FORTUNE · NEW YEAR BLESSING · </span>
@@ -112,7 +293,6 @@
 
           <p class="zero-step">
             <strong>财运签 · 健康签 · 事业签</strong>
-            <span>摇一摇，随机揭晓</span>
           </p>
           <p class="live-wish" id="liveWish" hidden>
             <i aria-hidden="true"></i>
@@ -131,32 +311,25 @@
               </svg>
               <span class="draw-btn-copy">
                 <span class="draw-btn-main">抽一支新年好运签</span>
-                <span class="draw-btn-sub">点一下，看看抽到什么</span>
               </span>
             </span>
           </button>
-          <p class="draw-status" id="drawStatus" aria-live="polite">点一下，开始抽签</p>
+          <p class="draw-status" id="drawStatus" aria-live="polite"></p>
         </div>
       </section>
 
       <section class="blessing-strip" aria-label="祝福理念">
         <div>
           <span class="strip-kicker">抽到喜欢的那支，就让它留下来</span>
-          <p>
-            保存成图片，随时再看；也可以直接送给朋友，让 TA 也来抽一支。下一次想抽，就回到签筒继续摇。
-          </p>
+          <p>存成图片，或送给朋友，让好运继续传递。</p>
         </div>
         <span class="strip-seal" aria-hidden="true">上<br />上<br />签</span>
       </section>
     </main>
 
-    <section class="result-layer" id="resultLayer" aria-hidden="true" aria-labelledby="resultTitle">
+    <section class="result-layer" id="resultLayer" aria-hidden="true" aria-label="抽签结果">
       <div class="result-shell">
         <header class="result-header">
-          <div>
-            <p class="result-eyebrow">2027 羊年好运签 · 已揭晓</p>
-            <h2 id="resultTitle">这支签，归你了</h2>
-          </div>
           <button class="round-close" id="closeResult" type="button" aria-label="关闭签文">×</button>
         </header>
 
@@ -171,60 +344,64 @@
           </div>
 
           <aside class="result-panel">
-            <div class="result-badges">
-              <span class="collection-name-badge grade-gold" id="resultCollectionName">典藏金签</span>
-              <span class="tier-badge" id="resultTier">上上签</span>
-              <span class="category-badge" id="resultCategory">学业成长</span>
-            </div>
-            <p class="result-number" id="resultNumber">你的 2027 好运签</p>
-            <details class="scene-details">
-              <summary>
-                <span id="resultScene">财运签</span>
-                <span>看看同场景签名</span>
-              </summary>
-              <p id="resultSceneNames">金玉满堂 · 财运亨通 · 招财进宝 · 财源广进 · 招财纳福 · 日进斗金</p>
-            </details>
-            <h3 id="resultBlessingTitle">步步高升</h3>
-            <blockquote id="resultMessage">愿你学新东西一学就会，每一步都有小成就。</blockquote>
-            <p class="result-note">喜欢就保存。也可以送给朋友，让 TA 也来抽一支。</p>
-
-            <div class="result-actions">
-              <button class="primary-action" id="shareCardButton" type="button">
-                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path>
-                  <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path>
-                  <path d="M7 3v4a1 1 0 0 0 1 1h7"></path>
-                </svg>
-                <span id="shareCardLabel">保存好运签</span>
-              </button>
-              <button class="secondary-action" id="copyBlessingButton" type="button">
-                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect width="14" height="14" x="8" y="8" rx="2"></rect>
-                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-                </svg>
-                复制这段祝福
-              </button>
-            </div>
-            <p class="action-feedback" id="actionFeedback" aria-live="polite"></p>
-
-            <div class="share-loop">
-              <div class="qr-frame">
-                <img id="shareQr" alt="扫码打开页面，抽一支新年好运签" />
+            <div class="result-fortune">
+              <div class="result-badges">
+                <span class="collection-name-badge grade-gold" id="resultCollectionName">典藏金签</span>
+                <span class="tier-badge" id="resultTier">上上签</span>
+                <span class="category-badge" id="resultCategory">学业成长</span>
               </div>
-              <div>
-                <strong>把好运也送给朋友</strong>
-                <p>长按二维码，或把上面的好运签发给 TA，让 TA 来抽一支。</p>
+              <details class="scene-details">
+                <summary>
+                  <span id="resultScene">财运签</span>
+                  <span>看看同场景签名</span>
+                  <i class="scene-chev" aria-hidden="true"></i>
+                </summary>
+                <p id="resultSceneNames">金玉满堂 · 财运亨通 · 招财进宝 · 财源广进 · 招财纳福 · 日进斗金</p>
+              </details>
+              <h3 id="resultBlessingTitle">步步高升</h3>
+              <blockquote id="resultMessage">愿你学新东西一学就会，每一步都有小成就。</blockquote>
+
+              <div class="result-actions">
+                <button class="primary-action" id="shareCardButton" type="button">
+                  <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path>
+                    <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path>
+                    <path d="M7 3v4a1 1 0 0 0 1 1h7"></path>
+                  </svg>
+                  <span id="shareCardLabel">保存好运签</span>
+                </button>
+                <button class="secondary-action" id="copyBlessingButton" type="button">
+                  <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>
+                  复制这段祝福
+                </button>
               </div>
+              <p class="action-feedback" id="actionFeedback" aria-live="polite"></p>
             </div>
 
-            <button class="draw-again-btn" id="drawAgainButton" type="button">
-              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-                <path d="M3 3v5h5"></path>
-              </svg>
-              再抽一支
-              <span aria-hidden="true">→</span>
-            </button>
+            <div class="result-share">
+              <div class="share-loop">
+                <div class="qr-frame">
+                  <img id="shareQr" alt="扫码打开页面，抽一支新年好运签" />
+                </div>
+                <div>
+                  <strong>把好运也送给朋友</strong>
+                  <p>长按二维码，或把好运签发给 TA。</p>
+                </div>
+              </div>
+
+              <button class="draw-again-btn" id="drawAgainButton" type="button">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                </svg>
+                再抽一支
+                <span aria-hidden="true">→</span>
+              </button>
+              <p class="draw-again-note">每次摇到的签不会和上一支重复</p>
+            </div>
           </aside>
         </div>
       </div>
@@ -269,12 +446,12 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <canvas id="shareCanvas" hidden></canvas>
-    <audio id="backgroundMusic" preload="auto" loop playsinline webkit-playsinline>
+    <audio id="backgroundMusic" preload="metadata" loop playsinline webkit-playsinline>
       <source src="./assets/audio/yangnian-climax.m4a" type="audio/mp4" />
       <source src="./assets/audio/yangnian-climax.mp3" type="audio/mpeg" />
     </audio>
     <script src="./assets/vendor/qrcode.js" defer></script>
     <script src="./assets/vendor/canvas-confetti.js" defer></script>
-    <script src="./app.js?v=47" defer></script>
+    <script type="module" src="./app.js?v=53" defer></script>
   </body>
 </html>

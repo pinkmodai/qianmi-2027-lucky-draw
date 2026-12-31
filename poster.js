@@ -220,7 +220,13 @@
   }
 
   const initialUrl = new URL("./", window.location.href);
-  initialUrl.search = "";
+  const posterSearch = new URLSearchParams(window.location.search);
+  const posterParams = new URLSearchParams();
+  for (const key of ["sharecode", "v"]) {
+    const value = posterSearch.get(key);
+    if (value) posterParams.set(key, value);
+  }
+  initialUrl.search = posterParams.toString() ? `?${posterParams.toString()}` : "";
   initialUrl.hash = "";
   urlInput.value = initialUrl.href;
   updateButton.addEventListener("click", updatePoster);

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#8f1118" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>后台管理 · 新年上上签</title>
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./admin.css" />
+  </head>
+  <body>
+    <div class="admin-backdrop" aria-hidden="true"></div>
+
+    <header class="admin-header">
+      <div class="admin-brand">
+        <img src="./assets/brand/qianmi-horizontal-darktext.png" alt="钱米 AI 课堂" />
+        <div>
+          <strong>新年上上签 · 后台管理</strong>
+          <small>真实点击数据与页面展示数据</small>
+        </div>
+      </div>
+      <div class="admin-status" id="adminStatus">
+        <i aria-hidden="true"></i>
+        <span id="adminStatusText">连接中</span>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <section class="gate-card" id="adminGate" hidden>
+        <h1>请输入管理口令</h1>
+        <p>后台会记录真实点击并管理首页展示数字，需要口令才能进入。</p>
+        <form id="gateForm" class="gate-form">
+          <input id="gateInput" type="password" autocomplete="current-password" placeholder="管理口令" required />
+          <button type="submit" class="btn-primary">进入后台</button>
+        </form>
+        <p class="gate-error" id="gateError" role="alert"></p>
+      </section>
+
+      <div class="admin-panel" id="adminPanel" hidden>
+        <section class="card display-card">
+          <header class="card-head">
+            <div>
+              <h2>页面展示数据</h2>
+              <p>用户打开首页看到的人数 = 起始数据 + 真实点击去重人数</p>
+            </div>
+          </header>
+          <div class="display-grid">
+            <article class="display-stat">
+              <span>抽签人数</span>
+              <strong id="displayDrawers">0</strong>
+              <small id="displayDrawersBreak">起始 685 + 真实 0</small>
+            </article>
+            <article class="display-stat">
+              <span>分享人数</span>
+              <strong id="displaySharers">0</strong>
+              <small id="displaySharersBreak">起始 536 + 真实 0</small>
+            </article>
+          </div>
+          <p class="display-note" id="baselineOffNote" hidden>起始数据已关闭，当前只展示真实点击数据。</p>
+        </section>
+
+        <section class="card">
+          <header class="card-head">
+            <div>
+              <h2>真实点击数据</h2>
+              <p>每次访问、抽签、分享、复制都会实时写入 SQLite 数据库</p>
+            </div>
+          </header>
+          <div class="metric-grid">
+            <article class="metric-item">
+              <span>访客</span>
+              <strong id="realVisitors">0</strong>
+              <small>今日 <b id="todayVisitors">0</b></small>
+            </article>
+            <article class="metric-item">
+              <span>抽签人数</span>
+              <strong id="realDrawers">0</strong>
+              <small>真实去重</small>
+            </article>
+            <article class="metric-item">
+              <span>抽签次数</span>
+              <strong id="realDraws">0</strong>
+              <small>今日 <b id="todayDraws">0</b></small>
+            </article>
+            <article class="metric-item">
+              <span>分享人数</span>
+              <strong id="realSharers">0</strong>
+              <small>分享/复制去重</small>
+            </article>
+            <article class="metric-item">
+              <span>分享次数</span>
+              <strong id="realShareActions">0</strong>
+              <small>今日 <b id="todayShareActions">0</b></small>
+            </article>
+            <article class="metric-item">
+              <span>又抽一次的人</span>
+              <strong id="repeatDrawers">0</strong>
+              <small id="returnRate">占访客 0%</small>
+            </article>
+            <article class="metric-item">
+              <span>分享意向点击</span>
+              <strong id="realShareCues">0</strong>
+              <small>微信内保存/转发点击</small>
+            </article>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card-head">
+            <div>
+              <h2>近 7 日趋势</h2>
+              <p>每天真实发生的抽签、分享与分享意向点击</p>
+            </div>
+          </header>
+          <div class="daily-list" id="dailyList"></div>
+        </section>
+
+        <section class="card">
+          <header class="card-head">
+            <div>
+              <h2>页面起始数据</h2>
+              <p>保存后立即写入数据库，首页刷新或等待几秒即生效</p>
+            </div>
+          </header>
+          <form id="baselineForm" class="stack-form">
+            <div class="field-row">
+              <label for="drawBaseInput">起始抽签人数</label>
+              <input id="drawBaseInput" type="number" min="0" max="99999999" step="1" inputmode="numeric" required />
+            </div>
+            <div class="field-row">
+              <label for="shareBaseInput">起始分享人数</label>
+              <input id="shareBaseInput" type="number" min="0" max="99999999" step="1" inputmode="numeric" required />
+            </div>
+            <label class="switch-row" for="baselineEnabledInput">
+              <input id="baselineEnabledInput" type="checkbox" />
+              <span>启用起始数据（关闭后只展示真实点击数据）</span>
+            </label>
+            <button type="submit" class="btn-primary">保存起始数据</button>
+            <p class="form-feedback" id="baselineFeedback" role="status"></p>
+          </form>
+        </section>
+
+        <section class="card">
+          <header class="card-head">
+            <div>
+              <h2>最近点击记录</h2>
+              <p>分页读取数据库原始点击明细</p>
+            </div>
+            <select id="eventFilter" class="event-filter" aria-label="按事件类型筛选">
+              <option value="">全部类型</option>
+              <option value="draw">抽签</option>
+              <option value="share">分享</option>
+              <option value="copy">复制</option>
+              <option value="share_cue">分享意向</option>
+              <option value="visit">访问</option>
+            </select>
+          </header>
+          <ol class="event-list" id="eventList"></ol>
+          <p class="empty-tip" id="eventEmpty" hidden>还没有真实点击记录</p>
+          <button type="button" id="eventsMore" class="btn-secondary events-more" hidden>加载更多</button>
+        </section>
+
+        <section class="card">
+          <header class="card-head">
+            <div>
+              <h2>签文热度</h2>
+              <p>按真实抽签次数排行</p>
+            </div>
+          </header>
+          <div class="wish-list" id="wishList"></div>
+          <p class="empty-tip" id="wishEmpty" hidden>还没有抽签数据</p>
+        </section>
+
+        <section class="card">
+          <header class="card-head">
+            <div>
+              <h2>数据管理</h2>
+              <p>清空真实数据不会改动起始数据；口令用于保护后台</p>
+            </div>
+          </header>
+          <div class="data-actions">
+            <button type="button" id="exportCsvButton" class="btn-secondary">导出 CSV</button>
+            <button type="button" id="exportJsonButton" class="btn-secondary">导出 JSON</button>
+            <button type="button" id="backupButton" class="btn-secondary">立即备份数据库</button>
+            <p class="form-feedback" id="dataFeedback" role="status"></p>
+          </div>
+          <div class="danger-row">
+            <button type="button" id="resetButton" class="btn-danger">清空真实点击数据</button>
+            <p class="form-feedback" id="resetFeedback" role="status"></p>
+          </div>
+          <form id="passcodeForm" class="stack-form passcode-form">
+            <div class="field-row">
+              <label for="passcodeInput">修改管理口令</label>
+              <input id="passcodeInput" type="text" minlength="4" maxlength="32" pattern="[A-Za-z0-9_\-]{4,32}" autocomplete="new-password" placeholder="4-32 位字母、数字、下划线或短横线" required />
+            </div>
+            <button type="submit" id="passcodeSubmit" class="btn-secondary">更新管理口令</button>
+            <p class="form-feedback" id="passcodeFeedback" role="status"></p>
+          </form>
+        </section>
+
+        <footer class="admin-footer">
+          <a href="./index.html">打开抽签页</a>
+          <span>·</span>
+          <a href="./dashboard.html">运营大屏</a>
+          <span>·</span>
+          <span>只记录匿名点击事件，不记录姓名、班级、位置与原始 IP</span>
+        </footer>
+      </div>
+    </main>
+
+    <script src="./admin.js" defer></script>
+  </body>
+</html>

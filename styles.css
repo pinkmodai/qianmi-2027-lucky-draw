@@ -54,23 +54,9 @@ button {
   color: inherit;
 }
 
-button:focus-visible,
-input:focus-visible,
-a:focus-visible {
-  outline: 3px solid var(--gold-300);
-  outline-offset: 3px;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+:focus-visible {
+  outline: 2px solid #ffe4a1;
+  outline-offset: 2px;
 }
 
 .backdrop,
@@ -248,16 +234,6 @@ a:focus-visible {
   color: rgba(255, 243, 215, 0.5);
 }
 
-.sound-icon {
-  display: grid;
-  width: 20px;
-  height: 20px;
-  place-items: center;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  font-size: 0.7rem;
-}
-
 .collection-btn {
   display: inline-flex;
   align-items: center;
@@ -372,19 +348,6 @@ a:focus-visible {
   line-height: 1.5;
 }
 
-.privacy-note {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  margin: 34px 0 0;
-  color: rgba(255, 242, 210, 0.48);
-  font-size: 0.75rem;
-}
-
-.privacy-note span {
-  color: var(--gold-400);
-}
-
 .draw-stage {
   position: relative;
   display: flex;
@@ -451,179 +414,7 @@ a:focus-visible {
   }
 }
 
-.fortune-machine {
-  position: relative;
-  z-index: 2;
-  width: 254px;
-  height: 306px;
-  transform-origin: 50% 82%;
-  filter: drop-shadow(0 28px 32px rgba(50, 2, 6, 0.42));
-  transition: transform 0.25s ease;
-}
-
-.fortune-machine:hover {
-  transform: translateY(-5px) rotate(-1deg);
-}
-
-.fortune-machine.is-shaking {
-  animation: shake 0.18s linear infinite;
-}
-
-@keyframes shake {
-  0% { transform: translate(0, 0) rotate(-2deg); }
-  25% { transform: translate(-5px, 1px) rotate(2.2deg); }
-  50% { transform: translate(4px, -2px) rotate(-1.5deg); }
-  75% { transform: translate(-3px, 2px) rotate(2.7deg); }
-  100% { transform: translate(0, 0) rotate(-2deg); }
-}
-
-.sticks {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 50%;
-  width: 1px;
-  height: 172px;
-  transform: translateX(-50%);
-}
-
-.sticks i {
-  position: absolute;
-  bottom: 0;
-  left: -8px;
-  width: 16px;
-  height: 148px;
-  border: 1px solid #d3953c;
-  border-radius: 8px 8px 3px 3px;
-  background: linear-gradient(90deg, #d18a2f, #fff0b7 44%, #d29035 68%, #a95d20);
-  box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.28);
-  transform-origin: 50% calc(100% - 8px);
-}
-
-.sticks i:nth-child(1) { transform: rotate(-16deg); height: 135px; }
-.sticks i:nth-child(2) { transform: rotate(-11deg); height: 153px; }
-.sticks i:nth-child(3) { transform: rotate(-5deg); height: 144px; }
-.sticks i:nth-child(4) { transform: rotate(1deg); height: 165px; }
-.sticks i:nth-child(5) { transform: rotate(7deg); height: 146px; }
-.sticks i:nth-child(6) { transform: rotate(13deg); height: 157px; }
-.sticks i:nth-child(7) { transform: rotate(18deg); height: 132px; }
-
-.fortune-machine.is-shaking .sticks i:nth-child(odd) {
-  animation: stick-rattle-a 0.3s ease-in-out infinite alternate;
-}
-
-.fortune-machine.is-shaking .sticks i:nth-child(even) {
-  animation: stick-rattle-b 0.24s ease-in-out infinite alternate;
-}
-
-@keyframes stick-rattle-a {
-  to { margin-left: -11px; }
-}
-
-@keyframes stick-rattle-b {
-  to { margin-left: 12px; }
-}
-
-.canister-lip {
-  position: absolute;
-  z-index: 3;
-  top: 117px;
-  left: 38px;
-  width: 178px;
-  height: 42px;
-  border: 2px solid #e9b657;
-  border-radius: 50%;
-  background: linear-gradient(180deg, #5c070d 0 40%, #bf7c28 41% 62%, #5b080d 63%);
-  box-shadow: 0 5px 12px rgba(38, 0, 3, 0.38);
-}
-
-.canister {
-  position: absolute;
-  z-index: 2;
-  top: 134px;
-  left: 34px;
-  width: 186px;
-  height: 158px;
-  overflow: hidden;
-  border: 2px solid var(--gold-400);
-  border-radius: 18px 18px 32px 32px / 12px 12px 45px 45px;
-  background:
-    linear-gradient(90deg, rgba(255, 236, 176, 0.07), transparent 26%, rgba(255, 238, 191, 0.16) 46%, transparent 58%),
-    repeating-linear-gradient(90deg, transparent 0 22px, rgba(255, 222, 153, 0.07) 23px 24px),
-    linear-gradient(145deg, #ce2728, #8c1118 55%, #56090e);
-  box-shadow:
-    inset 9px 0 16px rgba(255, 232, 168, 0.1),
-    inset -11px 0 18px rgba(37, 0, 4, 0.28),
-    0 28px 30px rgba(40, 0, 4, 0.34);
-}
-
-.canister::before,
-.canister::after {
-  content: "";
-  position: absolute;
-  right: 18px;
-  left: 18px;
-  height: 10px;
-  border: 1px solid rgba(255, 220, 147, 0.55);
-  border-radius: 50%;
-}
-
-.canister::before { top: 19px; }
-.canister::after { bottom: 17px; }
-
-.canister-seal {
-  position: absolute;
-  z-index: 1;
-  top: 36px;
-  left: 50%;
-  display: grid;
-  width: 76px;
-  height: 76px;
-  place-items: center;
-  color: #8f1118;
-  border: 3px double #b47722;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 28%, #fff8d9, #e9b657 72%, #bd7325);
-  box-shadow: 0 7px 14px rgba(37, 0, 4, 0.34);
-  font-family: var(--serif);
-  font-size: 3.25rem;
-  font-weight: 900;
-  transform: translateX(-50%) rotate(-4deg);
-}
-
-.canister-year {
-  position: absolute;
-  right: 18px;
-  bottom: 16px;
-  color: rgba(255, 230, 169, 0.76);
-  font-family: Georgia, serif;
-  font-size: 0.66rem;
-  letter-spacing: 0.18em;
-}
-
-.canister-pattern {
-  position: absolute;
-  color: rgba(255, 227, 164, 0.65);
-  font-family: var(--serif);
-  font-size: 0.62rem;
-  letter-spacing: 0.18em;
-  writing-mode: vertical-rl;
-}
-
-.pattern-top { top: 41px; left: 19px; }
-.pattern-bottom { right: 20px; bottom: 17px; }
-
-.canister-knot {
-  position: absolute;
-  top: 29px;
-  left: 31px;
-  width: 18px;
-  height: 18px;
-  border: 2px solid var(--gold-300);
-  border-radius: 50% 50% 50% 0;
-  transform: rotate(-45deg);
-  opacity: 0.6;
-}
+/* 签筒（v52 漆器金饰版）的视觉样式统一在 visual-refresh.css 中维护 */
 
 .zero-step {
   position: relative;
@@ -730,13 +521,6 @@ a:focus-visible {
   letter-spacing: 0.08em;
 }
 
-.draw-btn-sub {
-  margin-top: 2px;
-  color: rgba(112, 12, 18, 0.68);
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-}
-
 .draw-btn-shine {
   position: absolute;
   top: -100%;
@@ -837,7 +621,6 @@ a:focus-visible {
   margin-bottom: 24px;
 }
 
-.result-eyebrow,
 .drawer-header p {
   margin: 0 0 4px;
   color: var(--gold-300);
@@ -846,7 +629,6 @@ a:focus-visible {
   letter-spacing: 0.2em;
 }
 
-.result-header h2,
 .drawer-header h2 {
   margin: 0;
   font-family: var(--serif);
@@ -996,13 +778,6 @@ a:focus-visible {
   background: rgba(62, 4, 9, 0.28);
 }
 
-.result-number {
-  margin: 0 0 8px;
-  color: rgba(255, 238, 201, 0.52);
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-}
-
 .result-panel h3 {
   margin: 0;
   color: var(--gold-50);
@@ -1021,13 +796,6 @@ a:focus-visible {
   border-left: 2px solid var(--gold-400);
   font-family: var(--serif);
   font-size: 1.28rem;
-  line-height: 1.75;
-}
-
-.result-note {
-  margin: 24px 0 0;
-  color: rgba(255, 241, 210, 0.48);
-  font-size: 0.78rem;
   line-height: 1.75;
 }
 
@@ -1342,8 +1110,7 @@ a:focus-visible {
   }
 
   .eyebrow,
-  .feature-list,
-  .privacy-note {
+  .feature-list {
     justify-content: center;
   }
 
@@ -1466,11 +1233,6 @@ a:focus-visible {
     font-size: 0.74rem;
   }
 
-  .privacy-note {
-    justify-content: center;
-    font-size: 0.68rem;
-  }
-
   .draw-stage {
     padding-bottom: 0;
   }
@@ -1480,14 +1242,6 @@ a:focus-visible {
     height: 330px;
   }
 
-  .fortune-machine {
-    transform: scale(0.92);
-    margin-bottom: -15px;
-  }
-
-  .fortune-machine:hover {
-    transform: scale(0.92) translateY(-3px);
-  }
 
   .zero-step {
     flex-wrap: wrap;
@@ -1525,10 +1279,6 @@ a:focus-visible {
     margin-bottom: 18px;
   }
 
-  .result-header h2 {
-    font-size: 1.35rem;
-  }
-
   .result-layout {
     gap: 30px;
   }
@@ -1539,10 +1289,6 @@ a:focus-visible {
 
   .result-panel h3 {
     font-size: clamp(3.2rem, 17vw, 5rem);
-  }
-
-  .result-actions {
-    grid-template-columns: 1fr;
   }
 
   .share-loop {
@@ -1586,15 +1332,6 @@ a:focus-visible {
     padding-bottom: 52px;
   }
 
-  .fortune-machine {
-    transform: scale(0.88);
-    margin-top: -20px;
-    margin-bottom: -26px;
-  }
-
-  .fortune-machine:hover {
-    transform: scale(0.88) translateY(-3px);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,3 +1,19 @@
+@font-face {
+  font-family: "Ma Shan Zheng";
+  src: url("./assets/fonts/MaShanZheng-subset.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Smiley Sans";
+  src: url("./assets/fonts/SmileySans-subset.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   --bg: #3d060b;
   --bg-deep: #260307;
@@ -6,10 +22,15 @@
   --gold: #f4ca76;
   --gold-soft: #ffe9b2;
   --cream: #fff8e7;
-  --muted: rgba(255, 241, 213, 0.56);
+  --muted: rgba(255, 244, 223, 0.78);
   --red: #d53534;
-  --serif: "STKaiti", "KaiTi", "FangSong", "Noto Serif CJK SC", serif;
-  --sans: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --serif: "Ma Shan Zheng", "STKaiti", "KaiTi", "FangSong", "Noto Serif CJK SC", serif;
+  --sans: "Smiley Sans", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid #ffe4a1;
+  outline-offset: 2px;
 }
 
 * {
@@ -106,14 +127,15 @@ body::before {
 }
 
 .dash-brand strong {
-  font-family: var(--serif);
+  font-family: "Ma Shan Zheng", "STKaiti", serif;
   font-size: 1.34rem;
+  font-weight: 400;
   letter-spacing: 0.06em;
 }
 
 .dash-brand small {
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
 }
 
@@ -122,11 +144,11 @@ body::before {
   gap: 9px;
   align-items: center;
   padding: 9px 14px;
-  color: rgba(255, 240, 211, 0.74);
+  color: rgba(255, 241, 214, 0.86);
   border: 1px solid var(--panel-line);
   border-radius: 999px;
   background: rgba(47, 3, 7, 0.28);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
 }
 
 .live-state i,
@@ -177,6 +199,7 @@ body::before {
   min-height: 186px;
   padding: 24px 26px;
   overflow: hidden;
+  border-top: 2px solid #f4ca76;
 }
 
 .metric-card::after {
@@ -191,15 +214,17 @@ body::before {
 }
 
 .metric-primary {
+  /* v52：四张指标卡统一暗漆底 + 2px 金色顶边，不再单独高亮第一张 */
   background:
-    radial-gradient(circle at 90% 10%, rgba(255, 231, 172, 0.25), transparent 13rem),
-    linear-gradient(145deg, #c72b2e, #8c1119 74%);
-  border-color: rgba(255, 223, 155, 0.34);
+    radial-gradient(circle at 95% 4%, rgba(255, 190, 89, 0.1), transparent 15rem),
+    var(--panel);
+  border-color: var(--panel-line);
+  border-top-color: #f4ca76;
 }
 
 .metric-card p {
   margin: 0;
-  color: rgba(255, 239, 208, 0.72);
+  color: rgba(255, 241, 214, 0.84);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -220,15 +245,15 @@ body::before {
 .metric-card > span {
   display: block;
   margin-top: 7px;
-  color: rgba(255, 244, 219, 0.72);
+  color: rgba(255, 245, 224, 0.84);
   font-size: 0.82rem;
 }
 
 .metric-card small {
   display: block;
   margin-top: 17px;
-  color: rgba(255, 241, 214, 0.46);
-  font-size: 0.7rem;
+  color: rgba(255, 242, 216, 0.78);
+  font-size: 0.75rem;
 }
 
 .metric-card small b {
@@ -258,15 +283,15 @@ body::before {
 .panel-kicker {
   color: var(--gold);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 0.62rem;
-  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
 }
 
 .panel-header h2 {
   margin: 6px 0 0;
-  font-family: var(--serif);
+  font-family: "Ma Shan Zheng", "STKaiti", serif;
   font-size: 1.45rem;
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: 0.02em;
 }
 
@@ -275,7 +300,7 @@ body::before {
   color: var(--gold-soft);
   border: 1px solid var(--panel-line);
   border-radius: 999px;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
 .wish-list {
@@ -400,21 +425,21 @@ body::before {
 
 .live-item strong {
   display: block;
-  font-family: var(--serif);
+  font-family: "Ma Shan Zheng", "STKaiti", serif;
   font-size: 1.02rem;
-  font-weight: 700;
+  font-weight: 400;
 }
 
 .live-item small {
   display: block;
   margin-top: 3px;
   color: var(--muted);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
 .live-item time {
-  color: rgba(255, 241, 212, 0.42);
-  font-size: 0.66rem;
+  color: rgba(255, 242, 216, 0.74);
+  font-size: 0.75rem;
 }
 
 .privacy-line {
@@ -423,9 +448,9 @@ body::before {
   align-items: center;
   margin-top: 18px;
   padding-top: 15px;
-  color: rgba(255, 241, 213, 0.38);
+  color: rgba(255, 242, 216, 0.74);
   border-top: 1px solid var(--panel-line);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   line-height: 1.6;
 }
 
@@ -438,8 +463,8 @@ body::before {
   align-items: center;
   justify-content: space-between;
   padding: 5px 0 28px;
-  color: rgba(255, 240, 211, 0.38);
-  font-size: 0.68rem;
+  color: rgba(255, 242, 216, 0.72);
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
 }
 

@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Ma Shan Zheng";
-  src: url("./assets/fonts/MaShanZheng-Regular-v18.ttf") format("truetype");
+  src: url("./assets/fonts/MaShanZheng-subset.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -8,10 +8,15 @@
 
 @font-face {
   font-family: "Smiley Sans";
-  src: url("./assets/fonts/SmileySans-Oblique.woff2") format("woff2");
+  src: url("./assets/fonts/SmileySans-subset.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
+}
+
+:focus-visible {
+  outline: 2px solid #ffe4a1;
+  outline-offset: 2px;
 }
 
 :root {
