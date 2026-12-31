@@ -106,3 +106,4 @@ node server.js
 产品心理、文案语气、分享动机和去 AI 味边界见 [COPY_PLAYBOOK.md](./COPY_PLAYBOOK.md)。
 最终代码、底图、原素材和上线前测试数据的归档说明见 [交付清单.md](./交付清单.md)。
 公网发布、二维码海报、手机保存和微信分享边界见 [PUBLISHING.md](./PUBLISHING.md)。
+本轮微信保存、背景音乐、Service Worker 和 GitHub Pages 的排障证据见 [经验沉淀与排障手册.md](./经验沉淀与排障手册.md)。
