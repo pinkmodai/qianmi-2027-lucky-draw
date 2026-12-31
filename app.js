@@ -114,6 +114,7 @@
   let backgroundMusicGraphAttempted = false;
   let backgroundMusicTimer = 0;
   let backgroundMusicStarting = false;
+  let backgroundMusicAttemptId = 0;
   let backgroundMusicFailureNotified = false;
   let imageCueTimer = 0;
   let toastTimer = 0;
@@ -395,22 +396,32 @@
     }, 30);
   }
 
-  async function startBackgroundMusic() {
+  async function startBackgroundMusic({ useWebAudio = false } = {}) {
     const audio = elements.backgroundMusic;
     if (!audio || !state.soundEnabled) return;
-    if (backgroundMusicStarting) return;
+    if (backgroundMusicStarting && !useWebAudio) return;
     if (!audio.paused) {
       fadeBackgroundMusic(BACKGROUND_MUSIC_VOLUME);
       return;
     }
 
+    const attemptId = ++backgroundMusicAttemptId;
     backgroundMusicStarting = true;
-    const context = ensureAudioContext();
-    setupBackgroundMusicGraph(context);
-    if (context?.state === "suspended") context.resume().catch(() => {});
-    audio.volume = backgroundMusicGain ? 1 : 0;
+    if (useWebAudio) {
+      const context = ensureAudioContext();
+      if (context?.state === "suspended") {
+        try {
+          await context.resume();
+        } catch {
+          // Continue with the media element when Web Audio cannot resume.
+        }
+      }
+      if (context?.state === "running") setupBackgroundMusicGraph(context);
+    }
+    audio.volume = backgroundMusicGain ? 1 : BACKGROUND_MUSIC_VOLUME;
     try {
       await audio.play();
+      if (attemptId !== backgroundMusicAttemptId) return;
       if (state.soundEnabled) {
         backgroundMusicFailureNotified = false;
         fadeBackgroundMusic(BACKGROUND_MUSIC_VOLUME);
@@ -418,18 +429,20 @@
         stopBackgroundMusic();
       }
     } catch (error) {
-      if (error?.name !== "AbortError" && !backgroundMusicFailureNotified) {
+      if (useWebAudio && error?.name !== "AbortError" && !backgroundMusicFailureNotified) {
         backgroundMusicFailureNotified = true;
-        showToast("点一下右上角声音按钮开启音乐");
+        showToast("音乐加载失败，请检查媒体音量");
       }
     } finally {
-      backgroundMusicStarting = false;
+      if (attemptId === backgroundMusicAttemptId) backgroundMusicStarting = false;
     }
   }
 
   function stopBackgroundMusic() {
     const audio = elements.backgroundMusic;
     if (!audio) return;
+    backgroundMusicAttemptId += 1;
+    backgroundMusicStarting = false;
     window.clearInterval(backgroundMusicTimer);
     if (backgroundMusicGain && audioContext) {
       const now = audioContext.currentTime;
@@ -624,7 +637,7 @@
     elements.fortuneMachine.classList.remove("is-shaking");
     void elements.fortuneMachine.offsetWidth;
     elements.fortuneMachine.classList.add("is-shaking");
-    startBackgroundMusic();
+    startBackgroundMusic({ useWebAudio: true });
     playRattleSound();
     navigator.vibrate?.([55, 45, 80]);
 
@@ -1055,7 +1068,7 @@
     saveState();
     updateSoundButton();
     if (state.soundEnabled) {
-      startBackgroundMusic();
+      startBackgroundMusic({ useWebAudio: true });
       playRevealSound();
     } else {
       stopBackgroundMusic();
@@ -1067,18 +1080,28 @@
     if (!state.soundEnabled || event.target.closest("#soundToggle")) return;
     document.removeEventListener("pointerdown", unlockBackgroundMusic, true);
     document.removeEventListener("touchstart", unlockBackgroundMusic, true);
-    startBackgroundMusic();
+    startBackgroundMusic({ useWebAudio: true });
   }
 
   document.addEventListener("pointerdown", unlockBackgroundMusic, { capture: true, passive: true });
   document.addEventListener("touchstart", unlockBackgroundMusic, { capture: true, passive: true });
 
   function unlockWeixinAudio() {
-    if (state.soundEnabled) startBackgroundMusic();
+    if (!state.soundEnabled) return;
+    startBackgroundMusic();
+    if (typeof window.WeixinJSBridge?.invoke === "function") {
+      window.WeixinJSBridge.invoke("getNetworkType", {}, () => startBackgroundMusic());
+    }
   }
 
   document.addEventListener("WeixinJSBridgeReady", unlockWeixinAudio);
   if (window.WeixinJSBridge) window.setTimeout(unlockWeixinAudio, 0);
+  window.setTimeout(() => startBackgroundMusic(), 0);
+  window.addEventListener("pageshow", () => startBackgroundMusic());
+  window.addEventListener("load", () => startBackgroundMusic());
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") startBackgroundMusic();
+  });
 
   elements.drawButton.addEventListener("click", startDraw);
   elements.closeResult.addEventListener("click", closeResult);
