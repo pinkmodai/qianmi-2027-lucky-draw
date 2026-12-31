@@ -114,6 +114,7 @@
   let backgroundMusicGraphAttempted = false;
   let backgroundMusicTimer = 0;
   let backgroundMusicStarting = false;
+  let backgroundMusicFailureNotified = false;
   let imageCueTimer = 0;
   let toastTimer = 0;
   let analyticsEnabled = false;
@@ -411,12 +412,16 @@
     try {
       await audio.play();
       if (state.soundEnabled) {
+        backgroundMusicFailureNotified = false;
         fadeBackgroundMusic(BACKGROUND_MUSIC_VOLUME);
       } else {
         stopBackgroundMusic();
       }
-    } catch {
-      // Mobile browsers only allow audio after a direct user gesture.
+    } catch (error) {
+      if (error?.name !== "AbortError" && !backgroundMusicFailureNotified) {
+        backgroundMusicFailureNotified = true;
+        showToast("点一下右上角声音按钮开启音乐");
+      }
     } finally {
       backgroundMusicStarting = false;
     }
@@ -800,10 +805,12 @@
   function openImageSheet(blob, file, filename) {
     if (pendingShareUrl) URL.revokeObjectURL(pendingShareUrl);
     pendingShare = { blob, file, filename };
-    pendingShareUrl = URL.createObjectURL(blob);
-    elements.sharePreviewImage.src = pendingShareUrl;
     const canShare = canUseNativeFileShare(file);
     const inWeChat = isWeChatBrowser();
+    const stableImageUrl = new URL(currentFortune.image, document.baseURI).href;
+    pendingShareUrl = inWeChat ? "" : URL.createObjectURL(blob);
+    elements.sharePreviewImage.src = inWeChat ? stableImageUrl : pendingShareUrl;
+    elements.sharePreviewImage.dataset.previewKind = inWeChat ? "https" : "blob";
     elements.nativeShareImage.hidden = false;
     elements.nativeShareImage.disabled = false;
     elements.nativeShareImage.closest(".image-sheet-actions").classList.remove("single-action");
@@ -1065,6 +1072,13 @@
 
   document.addEventListener("pointerdown", unlockBackgroundMusic, { capture: true, passive: true });
   document.addEventListener("touchstart", unlockBackgroundMusic, { capture: true, passive: true });
+
+  function unlockWeixinAudio() {
+    if (state.soundEnabled) startBackgroundMusic();
+  }
+
+  document.addEventListener("WeixinJSBridgeReady", unlockWeixinAudio);
+  if (window.WeixinJSBridge) window.setTimeout(unlockWeixinAudio, 0);
 
   elements.drawButton.addEventListener("click", startDraw);
   elements.closeResult.addEventListener("click", closeResult);

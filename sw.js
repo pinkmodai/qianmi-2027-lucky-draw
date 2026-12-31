@@ -1,10 +1,10 @@
-const CACHE_NAME = "ssq-blindbox-v44";
+const CACHE_NAME = "ssq-blindbox-v45";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
-  "./visual-refresh.css?v=44",
-  "./app.js?v=44",
+  "./visual-refresh.css?v=45",
+  "./app.js?v=45",
   "./poster.html",
   "./poster.css",
   "./poster.js",
@@ -37,7 +37,13 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const requestUrl = new URL(event.request.url);
   if (requestUrl.origin !== self.location.origin) return;
-  if (requestUrl.pathname.startsWith("/api/") || requestUrl.pathname.endsWith(".mp3")) return;
+  if (
+    requestUrl.pathname.startsWith("/api/") ||
+    requestUrl.pathname.endsWith(".mp3") ||
+    requestUrl.pathname.endsWith(".m4a")
+  ) {
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request).then((cached) => {
