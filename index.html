@@ -243,11 +243,11 @@
           <img id="sharePreviewImage" src="" alt="保存或分享的新年好运签图片" />
         </div>
         <p class="image-sheet-hint" id="imageSheetHint">
-          手机上长按图片，选择“保存图片”或“发送给朋友”
+          先长按图片，再选择“保存图片”或“发送给朋友”
         </p>
         <div class="image-sheet-actions">
-          <button class="primary-action" id="downloadShareImage" type="button">保存到手机</button>
-          <button class="secondary-action" id="nativeShareImage" type="button">分享到微信 / 更多</button>
+          <button class="primary-action" id="downloadShareImage" type="button">长按保存到手机</button>
+          <button class="secondary-action" id="nativeShareImage" type="button">转发分享</button>
         </div>
       </div>
     </section>
@@ -269,7 +269,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <canvas id="shareCanvas" hidden></canvas>
-    <audio id="backgroundMusic" preload="metadata" loop playsinline>
+    <audio id="backgroundMusic" preload="auto" loop playsinline webkit-playsinline>
       <source src="./assets/audio/yangnian-climax.mp3" type="audio/mpeg" />
     </audio>
     <script src="./assets/vendor/qrcode.js" defer></script>

@@ -45,6 +45,7 @@
 
   const STORAGE_KEY = "ssq_blindbox_state_v1";
   const ANALYTICS_CLIENT_KEY = "ssq_anonymous_client_v1";
+  const BACKGROUND_MUSIC_VOLUME = 0.46;
   const validIds = new Set(FORTUNES.map((item) => item.id));
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const SCENES = {
@@ -108,8 +109,12 @@
   let currentFortune = null;
   let drawing = false;
   let audioContext = null;
+  let backgroundMusicSource = null;
+  let backgroundMusicGain = null;
+  let backgroundMusicGraphAttempted = false;
   let backgroundMusicTimer = 0;
   let backgroundMusicStarting = false;
+  let imageCueTimer = 0;
   let toastTimer = 0;
   let analyticsEnabled = false;
   let analyticsQueue = [];
@@ -335,14 +340,45 @@
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (AudioContextClass) audioContext = new AudioContextClass();
     }
-    if (audioContext?.state === "suspended") audioContext.resume();
+    if (audioContext?.state === "suspended") audioContext.resume().catch(() => {});
     return audioContext;
+  }
+
+  function setupBackgroundMusicGraph(context) {
+    const audio = elements.backgroundMusic;
+    if (!audio || !context || backgroundMusicGraphAttempted) return;
+    backgroundMusicGraphAttempted = true;
+    try {
+      backgroundMusicSource = context.createMediaElementSource(audio);
+      backgroundMusicGain = context.createGain();
+      backgroundMusicGain.gain.value = 0;
+      backgroundMusicSource.connect(backgroundMusicGain);
+      backgroundMusicGain.connect(context.destination);
+      audio.volume = 1;
+    } catch {
+      backgroundMusicSource = null;
+      backgroundMusicGain = null;
+    }
   }
 
   function fadeBackgroundMusic(targetVolume, duration = 420) {
     const audio = elements.backgroundMusic;
     if (!audio) return;
     window.clearInterval(backgroundMusicTimer);
+
+    if (backgroundMusicGain && audioContext) {
+      const gain = backgroundMusicGain.gain;
+      const now = audioContext.currentTime;
+      gain.cancelScheduledValues(now);
+      gain.setValueAtTime(gain.value, now);
+      if (duration <= 0) {
+        gain.setValueAtTime(targetVolume, now);
+      } else {
+        gain.linearRampToValueAtTime(targetVolume, now + duration / 1000);
+      }
+      return;
+    }
+
     const fromVolume = audio.volume;
     const startedAt = performance.now();
 
@@ -363,16 +399,19 @@
     if (!audio || !state.soundEnabled) return;
     if (backgroundMusicStarting) return;
     if (!audio.paused) {
-      fadeBackgroundMusic(0.32);
+      fadeBackgroundMusic(BACKGROUND_MUSIC_VOLUME);
       return;
     }
 
     backgroundMusicStarting = true;
-    audio.volume = 0;
+    const context = ensureAudioContext();
+    setupBackgroundMusicGraph(context);
+    if (context?.state === "suspended") context.resume().catch(() => {});
+    audio.volume = backgroundMusicGain ? 1 : 0;
     try {
       await audio.play();
       if (state.soundEnabled) {
-        fadeBackgroundMusic(0.32);
+        fadeBackgroundMusic(BACKGROUND_MUSIC_VOLUME);
       } else {
         stopBackgroundMusic();
       }
@@ -387,7 +426,13 @@
     const audio = elements.backgroundMusic;
     if (!audio) return;
     window.clearInterval(backgroundMusicTimer);
-    audio.volume = 0;
+    if (backgroundMusicGain && audioContext) {
+      const now = audioContext.currentTime;
+      backgroundMusicGain.gain.cancelScheduledValues(now);
+      backgroundMusicGain.gain.setValueAtTime(0, now);
+    } else {
+      audio.volume = 0;
+    }
     audio.pause();
   }
 
@@ -759,14 +804,17 @@
     elements.sharePreviewImage.src = pendingShareUrl;
     const canShare = canUseNativeFileShare(file);
     const inWeChat = isWeChatBrowser();
-    elements.nativeShareImage.hidden = !canShare;
-    elements.nativeShareImage.closest(".image-sheet-actions").classList.toggle("single-action", !canShare);
-    elements.downloadShareImage.textContent = inWeChat ? "长按图片保存 / 转发" : "保存到手机";
+    elements.nativeShareImage.hidden = false;
+    elements.nativeShareImage.disabled = false;
+    elements.nativeShareImage.closest(".image-sheet-actions").classList.remove("single-action");
+    elements.downloadShareImage.textContent = inWeChat ? "长按保存到手机" : "保存到手机";
+    elements.nativeShareImage.textContent = "转发分享";
     elements.imageSheetHint.textContent = inWeChat
-      ? "在微信里长按上方图片，选择“发送给朋友”或“保存图片”"
+      ? "先长按图片，再选择“保存图片”或“发送给朋友”"
       : canShare
-        ? "手机上可长按图片保存，也可以打开系统分享，选择微信好友或群聊"
-        : "手机上长按图片，选择“保存图片”或“发送给朋友”";
+        ? "保存图片，或打开系统分享转发给好友和群聊"
+        : "保存图片，或长按图片选择“发送给朋友”";
+    elements.imageSheet.dataset.cue = "";
     elements.imageSheetHint.classList.remove("is-emphasized");
     elements.imageSheet.classList.add("is-open");
     elements.imageSheet.setAttribute("aria-hidden", "false");
@@ -778,7 +826,9 @@
     if (!elements.imageSheet.classList.contains("is-open")) return;
     elements.imageSheet.classList.remove("is-open");
     elements.imageSheet.setAttribute("aria-hidden", "true");
+    elements.imageSheet.dataset.cue = "";
     elements.imageSheetHint.classList.remove("is-emphasized");
+    window.clearTimeout(imageCueTimer);
     elements.sharePreviewImage.src = "";
     if (pendingShareUrl) URL.revokeObjectURL(pendingShareUrl);
     pendingShareUrl = "";
@@ -795,6 +845,10 @@
     if (!pendingShare || !currentFortune) return;
     const { file } = pendingShare;
     const sceneInfo = getSceneInfo(currentFortune);
+    if (isWeChatBrowser() || !canUseNativeFileShare(file)) {
+      cuePendingImageAction("share");
+      return;
+    }
     try {
       await navigator.share({
         files: [file],
@@ -811,15 +865,26 @@
     }
   }
 
+  function cuePendingImageAction(action) {
+    const isSave = action === "save";
+    const instruction = isSave ? "保存图片" : "发送给朋友";
+    elements.imageSheet.dataset.cue = action;
+    elements.imageSheetHint.textContent = `按住上方图片，选择“${instruction}”`;
+    elements.imageSheetHint.classList.remove("is-emphasized");
+    void elements.imageSheetHint.offsetWidth;
+    elements.imageSheetHint.classList.add("is-emphasized");
+    showToast(isSave ? "长按图片，选择“保存图片”" : "长按图片，选择“发送给朋友”");
+    window.clearTimeout(imageCueTimer);
+    imageCueTimer = window.setTimeout(() => {
+      elements.imageSheet.dataset.cue = "";
+      elements.imageSheetHint.classList.remove("is-emphasized");
+    }, 2200);
+  }
+
   function downloadPendingImage() {
     if (!pendingShare || !currentFortune) return;
     if (isWeChatBrowser()) {
-      elements.imageSheetHint.textContent = "按住上方好运签图片，选择“发送给朋友”或“保存图片”";
-      elements.imageSheetHint.classList.remove("is-emphasized");
-      void elements.imageSheetHint.offsetWidth;
-      elements.imageSheetHint.classList.add("is-emphasized");
-      showToast("长按上方图片保存或转发");
-      window.setTimeout(() => elements.imageSheetHint.classList.remove("is-emphasized"), 1800);
+      cuePendingImageAction("save");
       return;
     }
     downloadBlob(pendingShare.blob, pendingShare.filename);
