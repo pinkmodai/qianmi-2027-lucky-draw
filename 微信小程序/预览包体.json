@@ -1,0 +1,23 @@
+{
+  "size": {
+    "total": 2689596,
+    "packages": [
+      {
+        "name": "TOTAL",
+        "size": 2689596
+      },
+      {
+        "name": "main",
+        "size": 146711
+      },
+      {
+        "name": "/fortuneA/",
+        "size": 1240730
+      },
+      {
+        "name": "/fortuneB/",
+        "size": 1302155
+      }
+    ]
+  }
+}

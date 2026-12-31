@@ -1,0 +1,19 @@
+{
+  "name": "钱米 AI 课堂 · 新年上上签",
+  "short_name": "新年上上签",
+  "description": "抽一支 2027 羊年好运签，保存图片，也可以送给朋友一起抽。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#7a0f17",
+  "theme_color": "#8f1118",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

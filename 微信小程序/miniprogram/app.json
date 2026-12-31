@@ -1,0 +1,29 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "subpackages": [
+    {
+      "root": "fortuneA",
+      "pages": [
+        "result/index"
+      ]
+    },
+    {
+      "root": "fortuneB",
+      "pages": [
+        "result/index"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#57080f",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "新年上上签",
+    "backgroundColor": "#360408",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "qianmi-ai-new-year-blessing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "钱米 AI 课堂 · 2027 羊年好运签自助抽签与匿名数据大屏",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

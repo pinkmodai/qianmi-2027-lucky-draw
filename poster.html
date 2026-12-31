@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>活动海报生成器 · 钱米 AI 课堂</title>
+    <link rel="stylesheet" href="./poster.css" />
+  </head>
+  <body>
+    <header class="poster-header">
+      <a href="./dashboard.html">
+        <img src="./assets/brand/qianmi-horizontal.png" alt="钱米 AI 课堂" />
+        <span>活动海报生成器</span>
+      </a>
+      <a class="poster-back" href="./dashboard.html">返回数据大屏</a>
+    </header>
+
+    <main class="poster-workspace">
+      <section class="poster-preview">
+        <canvas id="posterCanvas" width="1080" height="1440"></canvas>
+      </section>
+
+      <aside class="poster-controls">
+        <p class="poster-kicker">PUBLIC POSTER</p>
+        <h1>生成一张可传播的新年抽签海报</h1>
+        <p>
+          海报会包含活动标题、好运签预览和二维码。学员用微信扫码后，即可进入抽签页面。
+        </p>
+
+        <label for="posterTargetUrl">学员扫码后打开的公开地址</label>
+        <input id="posterTargetUrl" type="url" inputmode="url" autocomplete="url" />
+        <p class="poster-warning" id="posterWarning" hidden></p>
+
+        <div class="poster-buttons">
+          <button class="poster-primary" id="updatePoster" type="button">更新二维码</button>
+          <button class="poster-secondary" id="downloadPoster" type="button">下载海报 PNG</button>
+        </div>
+        <p class="poster-status" id="posterStatus" aria-live="polite"></p>
+
+        <div class="poster-tips">
+          <strong>正式投放建议</strong>
+          <ul>
+            <li>使用已经备案或可公开访问的 HTTPS 地址。</li>
+            <li>本地 localhost、192.168、10.x 地址只能用于测试。</li>
+            <li>先下载 PNG，再发送到微信群或用于课堂大屏。</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <script src="./assets/vendor/qrcode.js" defer></script>
+    <script src="./poster.js" defer></script>
+  </body>
+</html>

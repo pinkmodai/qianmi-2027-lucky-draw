@@ -1,0 +1,198 @@
+.result-page {
+  min-height: 100vh;
+  padding: 34rpx 28rpx 90rpx;
+  background:
+    radial-gradient(circle at 22% 28%, rgba(255, 190, 87, 0.2), transparent 380rpx),
+    linear-gradient(145deg, #681017, #310508 76%);
+  box-sizing: border-box;
+}
+
+.result-top {
+  display: flex;
+  flex-direction: column;
+  margin: 8rpx 8rpx 22rpx;
+}
+
+.result-kicker {
+  color: #f6cb79;
+  font-size: 22rpx;
+  font-weight: 700;
+  letter-spacing: 3rpx;
+}
+
+.result-heading {
+  margin-top: 8rpx;
+  color: #fff5df;
+  font-family: "STKaiti", serif;
+  font-size: 52rpx;
+  font-weight: 700;
+}
+
+.poster-frame {
+  width: 670rpx;
+  max-width: 100%;
+  margin: 0 auto;
+  filter: drop-shadow(0 28rpx 34rpx rgba(21, 0, 3, 0.42));
+}
+
+.rod {
+  position: relative;
+  z-index: 2;
+  height: 28rpx;
+  border: 2rpx solid #f7d484;
+  border-radius: 999rpx;
+  background: linear-gradient(180deg, #72350f, #e5ab4c 30%, #fff0b7 48%, #c7832c 65%, #5e2a0b);
+}
+
+.poster-card {
+  margin: -3rpx 25rpx;
+  overflow: hidden;
+  border: 2rpx solid rgba(255, 223, 151, 0.72);
+  background: #9e171e;
+}
+
+.poster {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.poster-caption {
+  padding: 22rpx 18rpx 24rpx;
+  color: #fff2cf;
+  border-top: 1rpx solid rgba(255, 221, 148, 0.45);
+  background: linear-gradient(135deg, #a8181f, #650b12);
+  font-family: "STKaiti", serif;
+  font-size: 27rpx;
+  text-align: center;
+}
+
+.result-content {
+  margin-top: 42rpx;
+  text-align: center;
+}
+
+.badges {
+  display: flex;
+  gap: 12rpx;
+  justify-content: center;
+}
+
+.badge {
+  padding: 12rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 23rpx;
+  font-weight: 700;
+}
+
+.badge-gold {
+  color: #6d0d13;
+  background: linear-gradient(135deg, #fff5cf, #eebd62);
+  box-shadow: 0 8rpx 20rpx rgba(25, 0, 3, 0.22);
+}
+
+.badge-tier {
+  color: #6d0d13;
+  background: #ffe8af;
+}
+
+.badge-scene {
+  color: #d8fff4;
+  border: 1rpx solid rgba(110, 210, 187, 0.42);
+  background: rgba(24, 84, 76, 0.56);
+}
+
+.scene-line {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  align-items: center;
+  margin-top: 24rpx;
+  color: rgba(255, 242, 213, 0.62);
+  font-size: 23rpx;
+}
+
+.scene-label {
+  color: #f5cf7c;
+  font-weight: 700;
+}
+
+.fortune-title {
+  display: block;
+  margin-top: 28rpx;
+  color: #ffdc8c;
+  font-family: "STKaiti", serif;
+  font-size: 122rpx;
+  font-weight: 700;
+  line-height: 1.05;
+  text-shadow: 0 16rpx 30rpx rgba(20, 0, 3, 0.28);
+}
+
+.fortune-message {
+  display: block;
+  margin: 30rpx auto 0;
+  max-width: 610rpx;
+  color: rgba(255, 244, 220, 0.9);
+  font-family: "STKaiti", serif;
+  font-size: 36rpx;
+  line-height: 1.75;
+}
+
+.fortune-note {
+  display: block;
+  margin: 24rpx auto 0;
+  color: rgba(255, 241, 212, 0.5);
+  font-size: 23rpx;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+  margin-top: 34rpx;
+}
+
+.action {
+  height: 94rpx;
+  margin: 0;
+  padding: 0;
+  border-radius: 22rpx;
+  font-size: 29rpx;
+  font-weight: 700;
+  line-height: 94rpx;
+}
+
+.primary {
+  color: #6d0d13;
+  background: linear-gradient(135deg, #fff4c8, #e9b552);
+  box-shadow: 0 10rpx 0 #854116;
+}
+
+.secondary {
+  color: #fff2d2;
+  border: 1rpx solid rgba(255, 224, 157, 0.26);
+  background: rgba(48, 3, 8, 0.38);
+}
+
+.actions .secondary:last-child {
+  grid-column: 1 / -1;
+}
+
+.again {
+  height: 76rpx;
+  margin: 42rpx auto 0;
+  padding: 0 26rpx;
+  color: rgba(255, 242, 213, 0.72);
+  border-bottom: 1rpx solid rgba(255, 224, 157, 0.24);
+  background: transparent;
+  font-size: 27rpx;
+  line-height: 76rpx;
+}
+
+.timeline-tip {
+  display: block;
+  margin-top: 28rpx;
+  color: rgba(255, 240, 211, 0.36);
+  font-size: 21rpx;
+  line-height: 1.6;
+}

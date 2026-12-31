@@ -1,0 +1,95 @@
+<view class="page">
+  <view class="header">
+    <view class="brand">
+      <image class="brand-logo" src="/assets/brand/qianmi-horizontal.png" mode="widthFix" />
+      <view class="brand-divider"></view>
+      <view class="brand-copy">
+        <text class="brand-title">新年上上签</text>
+        <text class="brand-sub">2027 羊年好运签盲盒</text>
+      </view>
+    </view>
+    <button class="collection-entry" bindtap="toggleCollection">我的签匣</button>
+  </view>
+
+  <view class="hero">
+    <view class="eyebrow">
+      <view class="eyebrow-dot"></view>
+      <text>2027 · 羊年好运签盲盒</text>
+    </view>
+    <view class="headline">
+      <text>新年来抽签</text>
+      <text class="headline-gold">抽支上上签</text>
+    </view>
+    <text class="lead">点一下签筒，摇出你的 2027 好运签。抽到后可以保存图片，也能送给朋友，让 TA 也抽一支。</text>
+
+    <view class="steps">
+      <view class="step"><text class="step-icon">抽</text><text>点一下，摇出好运签</text></view>
+      <view class="step"><text class="step-icon">签</text><text>保存自己的新年图片</text></view>
+      <view class="step"><text class="step-icon">送</text><text>送给朋友一起抽</text></view>
+    </view>
+  </view>
+
+  <view class="stage {{drawing ? 'is-drawing' : ''}}">
+    <view class="halo"></view>
+    <text class="stage-label">LUCKY MOMENT · NEW YEAR BLESSING</text>
+    <view class="fan fan-1"><image src="/assets/fan/01.jpg" mode="aspectFill" /></view>
+    <view class="fan fan-2"><image src="/assets/fan/08.jpg" mode="aspectFill" /></view>
+    <view class="fan fan-3"><image src="/assets/fan/16.jpg" mode="aspectFill" /></view>
+    <view class="fan fan-4"><image src="/assets/fan/20.jpg" mode="aspectFill" /></view>
+    <view class="fan fan-5"><image src="/assets/fan/32.jpg" mode="aspectFill" /></view>
+    <view class="fan fan-6"><image src="/assets/fan/36.jpg" mode="aspectFill" /></view>
+
+    <view class="machine">
+      <view class="sticks">
+        <view class="stick s1"></view>
+        <view class="stick s2"></view>
+        <view class="stick s3"></view>
+        <view class="stick s4"></view>
+        <view class="stick s5"></view>
+        <view class="stick s6"></view>
+        <view class="stick s7"></view>
+      </view>
+      <view class="lip"></view>
+      <view class="canister">
+        <view class="seal">福</view>
+        <text class="canister-year">2027</text>
+      </view>
+    </view>
+
+    <view class="hint">财运签 · 健康签 · 事业签　摇一摇，随机揭晓</view>
+    <button class="draw-button" bindtap="drawFortune" disabled="{{drawing}}">
+      <text class="draw-main">{{drawing ? '正在摇签…' : '抽一支新年好运签'}}</text>
+      <text class="draw-sub">{{drawing ? '马上揭晓…' : '点一下，看看抽到什么'}}</text>
+    </button>
+    <text class="status">{{statusText}}</text>
+  </view>
+
+  <view class="story">
+    <text class="story-title">抽到喜欢的那支，就让它留下来</text>
+    <text class="story-copy">保存成图片，随时再看；也可以直接送给朋友，让 TA 也来抽一支。</text>
+  </view>
+
+  <view wx:if="{{showCollection}}" class="collection-mask" catchtap="closeCollection">
+    <view class="collection-panel" catchtap="noop">
+      <view class="collection-head">
+        <view>
+          <text class="collection-kicker">COLLECTION</text>
+          <text class="collection-title">我的签匣</text>
+        </view>
+        <button class="collection-close" bindtap="closeCollection">×</button>
+      </view>
+      <text class="collection-intro">抽到的好运签，都会收在这里。</text>
+      <view wx:if="{{collectedItems.length === 0}}" class="collection-empty">签匣还是空的，先去抽一支吧。</view>
+      <view wx:else class="collection-list">
+        <button wx:for="{{collectedItems}}" wx:key="id" class="collection-item" data-id="{{item.id}}" bindtap="openFortune">
+          <text class="item-seal">{{item.seal}}</text>
+          <view class="item-copy">
+            <text class="item-name">{{item.name}}</text>
+            <text class="item-meta">{{item.collection}} · {{item.tier}} · {{item.sceneKey}}</text>
+          </view>
+          <text class="item-arrow">›</text>
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

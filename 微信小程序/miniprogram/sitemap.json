@@ -1,0 +1,9 @@
+{
+  "desc": "钱米 AI 课堂 · 新年上上签",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

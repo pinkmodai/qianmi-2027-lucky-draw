@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#3f070c" />
+    <title>上上签数据大屏 · 钱米 AI 课堂</title>
+    <link rel="stylesheet" href="./dashboard.css" />
+  </head>
+  <body>
+    <div class="screen-glow" aria-hidden="true"></div>
+    <header class="dash-header">
+      <div class="dash-brand">
+        <img src="./assets/brand/qianmi-horizontal.png" alt="钱米 AI 课堂" />
+        <span></span>
+        <div>
+          <strong>这次，有多少人抽到好运签</strong>
+          <small>2027 羊年上上签 · 实时数据</small>
+        </div>
+      </div>
+      <div class="live-state" id="liveState">
+        <i></i>
+        <span id="liveStateText">实时连接中</span>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="metric-grid" aria-label="核心数据">
+        <article class="metric-card metric-primary">
+          <p>来抽签的人</p>
+          <strong id="totalVisitors">0</strong>
+          <span>独立匿名访客</span>
+          <small>今天来了 <b id="todayVisitors">0</b> 人</small>
+        </article>
+        <article class="metric-card">
+          <p>抽签次数</p>
+          <strong id="totalDraws">0</strong>
+          <span>累计摇签次数</span>
+          <small>今天抽了 <b id="todayDraws">0</b> 次</small>
+        </article>
+        <article class="metric-card">
+          <p>保存和分享</p>
+          <strong id="shareActions">0</strong>
+          <span>保存、分享或复制</span>
+          <small>保存、分享或复制抽到的好运签</small>
+        </article>
+        <article class="metric-card">
+          <p>又抽了一次的人</p>
+          <strong id="repeatDrawers">0</strong>
+          <span>抽过两次及以上</span>
+          <small id="returnRate">再次抽签占比 —</small>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel wish-panel">
+          <header class="panel-header">
+            <div>
+              <span class="panel-kicker">WISH MOMENTUM</span>
+              <h2>大家抽到了什么</h2>
+            </div>
+            <span class="panel-badge">按次数</span>
+          </header>
+          <div class="wish-list" id="wishList"></div>
+          <div class="empty-state" id="wishEmpty">
+            <span>福</span>
+            <p>还没有抽签数据</p>
+          </div>
+        </article>
+
+        <article class="panel live-panel">
+          <header class="panel-header">
+            <div>
+              <span class="panel-kicker">LIVE MOMENTS</span>
+              <h2>刚刚抽到</h2>
+            </div>
+            <span class="pulse-ring" aria-hidden="true"></span>
+          </header>
+          <ol class="live-list" id="liveList"></ol>
+          <div class="empty-state compact" id="liveEmpty">
+            <p>等第一位朋友来抽</p>
+          </div>
+          <footer class="privacy-line">
+            <span aria-hidden="true">◈</span>
+            只统计匿名访问与互动事件，不记录姓名、班级、位置或原始 IP。
+          </footer>
+        </article>
+      </section>
+    </main>
+
+    <footer class="dash-footer">
+      <span>钱米 AI 课堂 · 匿名互动数据</span>
+      <time id="updatedAt"></time>
+    </footer>
+    <script src="./dashboard.js" defer></script>
+  </body>
+</html>

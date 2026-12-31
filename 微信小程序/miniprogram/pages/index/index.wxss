@@ -1,0 +1,540 @@
+.page {
+  min-height: 100vh;
+  padding: env(safe-area-inset-top) 28rpx 80rpx;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 82% 16%, rgba(255, 190, 91, 0.2), transparent 420rpx),
+    linear-gradient(145deg, #731018, #3d060b 72%);
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 104rpx;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 178rpx;
+  height: auto;
+}
+
+.brand-divider {
+  width: 1rpx;
+  height: 42rpx;
+  margin: 0 18rpx;
+  background: rgba(255, 224, 159, 0.4);
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-family: "STKaiti", serif;
+  font-size: 34rpx;
+  line-height: 1;
+}
+
+.brand-sub {
+  margin-top: 7rpx;
+  color: rgba(255, 242, 211, 0.55);
+  font-size: 18rpx;
+}
+
+.collection-entry {
+  height: 64rpx;
+  margin: 0;
+  padding: 0 24rpx;
+  color: #fff2cf;
+  border: 1rpx solid rgba(255, 221, 153, 0.24);
+  border-radius: 999rpx;
+  background: rgba(49, 3, 8, 0.34);
+  font-size: 24rpx;
+  line-height: 64rpx;
+}
+
+.hero {
+  padding: 48rpx 4rpx 20rpx;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 14rpx 22rpx;
+  color: #ffe9b4;
+  border: 1rpx solid rgba(255, 221, 154, 0.22);
+  border-radius: 999rpx;
+  background: rgba(41, 3, 7, 0.28);
+  font-size: 22rpx;
+  letter-spacing: 3rpx;
+}
+
+.eyebrow-dot {
+  width: 12rpx;
+  height: 12rpx;
+  margin-right: 12rpx;
+  border-radius: 50%;
+  background: #64bca9;
+  box-shadow: 0 0 0 8rpx rgba(100, 188, 169, 0.1);
+}
+
+.headline {
+  display: flex;
+  flex-direction: column;
+  margin-top: 28rpx;
+  color: #fff6df;
+  font-family: "STKaiti", serif;
+  font-size: 116rpx;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -2rpx;
+}
+
+.headline-gold {
+  color: #f6cf7b;
+  font-size: 104rpx;
+}
+
+.lead {
+  display: block;
+  margin: 28rpx auto 0;
+  max-width: 650rpx;
+  color: rgba(255, 244, 220, 0.76);
+  font-size: 29rpx;
+  line-height: 1.8;
+}
+
+.steps {
+  display: flex;
+  gap: 14rpx;
+  margin-top: 34rpx;
+}
+
+.step {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  padding: 20rpx 10rpx;
+  color: rgba(255, 244, 220, 0.7);
+  border: 1rpx solid rgba(255, 223, 155, 0.16);
+  border-radius: 20rpx;
+  background: rgba(44, 3, 7, 0.22);
+  font-size: 22rpx;
+}
+
+.step-icon {
+  display: grid;
+  width: 48rpx;
+  height: 48rpx;
+  place-items: center;
+  color: #a9e3d5;
+  border: 1rpx solid rgba(94, 181, 164, 0.4);
+  border-radius: 14rpx;
+  font-family: "STKaiti", serif;
+  font-size: 28rpx;
+}
+
+.stage {
+  position: relative;
+  height: 720rpx;
+  margin-top: 30rpx;
+  perspective: 1000rpx;
+}
+
+.stage-label {
+  position: absolute;
+  top: 6rpx;
+  left: 50%;
+  color: rgba(255, 229, 169, 0.5);
+  font-size: 18rpx;
+  letter-spacing: 4rpx;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.halo {
+  position: absolute;
+  top: 68rpx;
+  left: 50%;
+  width: 610rpx;
+  height: 610rpx;
+  border: 1rpx solid rgba(255, 221, 153, 0.23);
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(255, 222, 153, 0.11) 0 1deg, transparent 1deg 12deg),
+    radial-gradient(circle, rgba(255, 186, 76, 0.18), rgba(95, 180, 163, 0.06) 44%, transparent 58%);
+  transform: translateX(-50%);
+  animation: halo-spin 36s linear infinite;
+}
+
+@keyframes halo-spin {
+  to { transform: translateX(-50%) rotate(360deg); }
+}
+
+.fan {
+  position: absolute;
+  top: 170rpx;
+  left: 50%;
+  width: 155rpx;
+  height: 276rpx;
+  overflow: hidden;
+  border: 2rpx solid rgba(255, 226, 166, 0.6);
+  border-radius: 18rpx;
+  background: #8e151c;
+  box-shadow: 0 24rpx 45rpx rgba(20, 0, 3, 0.38);
+  opacity: 0.72;
+  transform-origin: 50% 130%;
+}
+
+.fan image {
+  width: 100%;
+  height: 100%;
+}
+
+.fan-1 { transform: translateX(-50%) translateX(-214rpx) translateY(35rpx) rotate(-23deg) scale(0.82); }
+.fan-2 { transform: translateX(-50%) translateX(-128rpx) rotate(-12deg) scale(0.9); }
+.fan-3 { z-index: 2; transform: translateX(-50%) translateY(-28rpx) rotate(1deg) scale(0.98); }
+.fan-4 { transform: translateX(-50%) translateX(132rpx) rotate(12deg) scale(0.9); }
+.fan-5 { transform: translateX(-50%) translateX(220rpx) translateY(38rpx) rotate(24deg) scale(0.82); }
+.fan-6 { opacity: 0.55; transform: translateX(-50%) translateX(-35rpx) translateY(78rpx) rotate(-5deg) scale(0.75); }
+
+.machine {
+  position: absolute;
+  z-index: 5;
+  top: 150rpx;
+  left: 50%;
+  width: 430rpx;
+  height: 470rpx;
+  transform: translateX(-50%);
+  animation: float-machine 4.8s ease-in-out infinite;
+}
+
+@keyframes float-machine {
+  50% { transform: translateX(-50%) translateY(-12rpx); }
+}
+
+.is-drawing .machine {
+  animation: shake-machine 0.14s linear infinite;
+}
+
+@keyframes shake-machine {
+  0% { transform: translateX(-50%) rotate(-2deg); }
+  50% { transform: translateX(-50%) translateY(-3rpx) rotate(2deg); }
+  100% { transform: translateX(-50%) rotate(-2deg); }
+}
+
+.sticks {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: 20rpx;
+  height: 260rpx;
+  transform: translateX(-50%);
+}
+
+.stick {
+  position: absolute;
+  bottom: 0;
+  left: -14rpx;
+  width: 28rpx;
+  height: 236rpx;
+  border: 2rpx solid #f0bd61;
+  border-radius: 14rpx 14rpx 4rpx 4rpx;
+  background: linear-gradient(90deg, #b96c22, #fff1b7 46%, #e0a548 70%, #a95b1f);
+  transform-origin: 50% 95%;
+}
+
+.s1 { transform: rotate(-17deg); height: 218rpx; }
+.s2 { transform: rotate(-11deg); height: 246rpx; }
+.s3 { transform: rotate(-5deg); height: 228rpx; }
+.s4 { transform: rotate(1deg); height: 262rpx; }
+.s5 { transform: rotate(7deg); height: 232rpx; }
+.s6 { transform: rotate(13deg); height: 252rpx; }
+.s7 { transform: rotate(19deg); height: 214rpx; }
+
+.is-drawing .stick:nth-child(odd) { animation: stick-a 0.25s ease-in-out infinite alternate; }
+.is-drawing .stick:nth-child(even) { animation: stick-b 0.2s ease-in-out infinite alternate; }
+
+@keyframes stick-a { to { margin-left: -16rpx; } }
+@keyframes stick-b { to { margin-left: 18rpx; } }
+
+.lip {
+  position: absolute;
+  z-index: 3;
+  top: 188rpx;
+  left: 60rpx;
+  width: 310rpx;
+  height: 68rpx;
+  border: 3rpx solid #ffd67e;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #4f070d 0 39%, #cc862d 40% 60%, #610b12 61%);
+  box-shadow: 0 8rpx 18rpx rgba(29, 0, 3, 0.4);
+}
+
+.canister {
+  position: absolute;
+  top: 216rpx;
+  left: 52rpx;
+  width: 326rpx;
+  height: 255rpx;
+  border: 3rpx solid #ffd47b;
+  border-radius: 30rpx 30rpx 54rpx 54rpx;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06), transparent 28%, rgba(255, 238, 185, 0.2) 46%, transparent 60%, rgba(39, 0, 4, 0.24)),
+    linear-gradient(145deg, #e03333, #a4171e 48%, #59080e);
+  box-shadow:
+    inset 16rpx 0 30rpx rgba(255, 237, 183, 0.12),
+    inset -24rpx 0 32rpx rgba(28, 0, 3, 0.35),
+    0 36rpx 42rpx rgba(29, 0, 3, 0.42);
+}
+
+.seal {
+  position: absolute;
+  top: 58rpx;
+  left: 50%;
+  display: grid;
+  width: 130rpx;
+  height: 130rpx;
+  place-items: center;
+  color: #97161a;
+  border: 4rpx solid #b77423;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fffdf0, #f0c46c 60%, #be7625);
+  font-family: "STKaiti", serif;
+  font-size: 92rpx;
+  font-weight: 700;
+  box-shadow: 0 10rpx 25rpx rgba(29, 0, 3, 0.36), 0 0 35rpx rgba(255, 220, 135, 0.38);
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+.canister-year {
+  position: absolute;
+  right: 26rpx;
+  bottom: 24rpx;
+  color: rgba(255, 233, 177, 0.72);
+  font-size: 20rpx;
+  letter-spacing: 3rpx;
+}
+
+.hint {
+  position: absolute;
+  z-index: 8;
+  top: 612rpx;
+  left: 50%;
+  padding: 13rpx 24rpx;
+  color: rgba(255, 240, 207, 0.68);
+  border: 1rpx solid rgba(255, 224, 157, 0.19);
+  border-radius: 999rpx;
+  background: rgba(38, 3, 7, 0.32);
+  font-size: 21rpx;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.draw-button {
+  position: absolute;
+  z-index: 9;
+  top: 692rpx;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 650rpx;
+  height: 118rpx;
+  margin: 0;
+  padding: 0;
+  color: #6d0d13;
+  border: 3rpx solid rgba(255, 250, 221, 0.94);
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #fff4c8, #f5ca6f 50%, #d99532);
+  box-shadow: 0 12rpx 0 #884318, 0 28rpx 46rpx rgba(24, 0, 3, 0.36);
+  transform: translateX(-50%);
+}
+
+.draw-button[disabled] {
+  color: #6d0d13;
+  opacity: 0.9;
+}
+
+.draw-main {
+  font-family: "STKaiti", serif;
+  font-size: 45rpx;
+  font-weight: 700;
+  letter-spacing: 3rpx;
+  line-height: 1;
+}
+
+.draw-sub {
+  margin-top: 12rpx;
+  color: rgba(103, 17, 14, 0.68);
+  font-size: 21rpx;
+  line-height: 1;
+}
+
+.status {
+  position: absolute;
+  top: 832rpx;
+  left: 0;
+  width: 100%;
+  color: rgba(255, 239, 205, 0.48);
+  font-size: 21rpx;
+  text-align: center;
+}
+
+.story {
+  margin-top: 24rpx;
+  padding: 40rpx 34rpx;
+  border: 1rpx solid rgba(255, 222, 154, 0.18);
+  border-radius: 34rpx;
+  background: rgba(54, 4, 8, 0.48);
+}
+
+.story-title {
+  display: block;
+  color: #ffe4a1;
+  font-family: "STKaiti", serif;
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.story-copy {
+  display: block;
+  margin-top: 16rpx;
+  color: rgba(255, 243, 217, 0.6);
+  font-size: 25rpx;
+  line-height: 1.8;
+}
+
+.collection-mask {
+  position: fixed;
+  z-index: 99;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(28, 2, 5, 0.72);
+}
+
+.collection-panel {
+  width: 88%;
+  height: 100%;
+  padding: 50rpx 32rpx;
+  color: #4c1c17;
+  background: linear-gradient(155deg, #fffaf0, #f1e3c6);
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.collection-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.collection-kicker {
+  display: block;
+  color: #9f1d24;
+  font-size: 20rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+}
+
+.collection-title {
+  display: block;
+  margin-top: 8rpx;
+  color: #791319;
+  font-family: "STKaiti", serif;
+  font-size: 58rpx;
+  font-weight: 700;
+}
+
+.collection-close {
+  width: 72rpx;
+  height: 72rpx;
+  margin: 0;
+  padding: 0;
+  color: #75141a;
+  border: 1rpx solid rgba(112, 22, 24, 0.2);
+  border-radius: 50%;
+  background: rgba(97, 20, 21, 0.06);
+  font-size: 46rpx;
+  line-height: 66rpx;
+}
+
+.collection-intro {
+  display: block;
+  margin: 24rpx 0 30rpx;
+  color: rgba(91, 48, 32, 0.62);
+  font-size: 25rpx;
+}
+
+.collection-empty {
+  padding: 100rpx 20rpx;
+  color: rgba(101, 48, 31, 0.55);
+  border: 1rpx dashed rgba(113, 39, 28, 0.2);
+  border-radius: 24rpx;
+  text-align: center;
+}
+
+.collection-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 0 0 18rpx;
+  padding: 24rpx;
+  color: #4c1c17;
+  border: 1rpx solid rgba(112, 36, 27, 0.12);
+  border-radius: 22rpx;
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow: 0 12rpx 24rpx rgba(74, 27, 16, 0.08);
+  text-align: left;
+}
+
+.item-seal {
+  display: grid;
+  width: 66rpx;
+  height: 66rpx;
+  margin-right: 20rpx;
+  place-items: center;
+  color: #fff2ca;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c3262b, #8e1118);
+  font-family: "STKaiti", serif;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.item-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.item-name {
+  font-family: "STKaiti", serif;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.item-meta {
+  margin-top: 6rpx;
+  color: rgba(86, 41, 28, 0.58);
+  font-size: 21rpx;
+}
+
+.item-arrow {
+  color: rgba(104, 33, 24, 0.45);
+  font-size: 44rpx;
+}

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="抽一支 2027 羊年好运签。摇签、揭晓、保存图片，也可以送给朋友一起抽。"
+    />
+    <meta name="theme-color" content="#8f1118" />
+    <title>新年上上签 · 抽一支新年好运签</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./visual-refresh.css" />
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true">
+      <span class="cloud cloud-a"></span>
+      <span class="cloud cloud-b"></span>
+      <span class="lantern lantern-a"></span>
+      <span class="lantern lantern-b"></span>
+      <span class="grain"></span>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="返回新年上上签首页">
+        <img class="brand-logo-qianmi" src="./assets/brand/qianmi-horizontal.png" alt="钱米 AI 课堂" />
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-seal" aria-hidden="true">福</span>
+        <span class="brand-copy">
+          <strong>新年上上签</strong>
+          <small>2027 羊年好运签盲盒</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button class="icon-btn" id="soundToggle" type="button" aria-pressed="true" title="开启或关闭声音">
+          <svg class="ui-icon sound-on-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5Z"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="ui-icon sound-off-icon" viewBox="0 0 24 24" aria-hidden="true" hidden>
+            <path d="M11 5 6 9H2v6h4l5 4V5Z"></path>
+            <path d="m22 9-6 6"></path>
+            <path d="m16 9 6 6"></path>
+          </svg>
+          <span class="icon-label">声音</span>
+        </button>
+        <button class="collection-btn" id="openCollection" type="button">
+          <svg class="ui-icon collection-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="20" height="5" x="2" y="3" rx="1"></rect>
+            <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path>
+            <path d="M10 12h4"></path>
+          </svg>
+          <span class="collection-btn-label">我的签匣</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span>2027 · 羊年好运签盲盒</p>
+          <h1 id="heroTitle">
+            新年来抽签
+            <span>抽支上上签</span>
+          </h1>
+          <p class="hero-lead">
+            点一下签筒，摇出你的 2027 好运签。抽到后可以保存图片，也能送给朋友，让 TA 也抽一支。
+          </p>
+          <ul class="feature-list" aria-label="体验特点">
+            <li><span class="feature-icon">抽</span><span>点一下，摇出好运签</span></li>
+            <li><span class="feature-icon">签</span><span>保存成自己的新年图片</span></li>
+            <li><span class="feature-icon">送</span><span>送给朋友，让 TA 也来抽</span></li>
+          </ul>
+        </div>
+
+        <div class="draw-stage" aria-label="抽签互动区">
+          <div class="halo" aria-hidden="true"></div>
+          <span class="floating-ornament ornament-one" aria-hidden="true">✦</span>
+          <span class="floating-ornament ornament-two" aria-hidden="true">✧</span>
+          <span class="floating-ornament ornament-three" aria-hidden="true">福</span>
+          <p class="stage-edition" aria-hidden="true">LUCKY MOMENT · NEW YEAR BLESSING</p>
+          <div class="stage-spotlight" aria-hidden="true"></div>
+
+          <div class="fortune-fan" aria-hidden="true">
+            <figure class="fan-card fan-one"><img src="./assets/fortune-final/01.jpg" alt="" /></figure>
+            <figure class="fan-card fan-two"><img src="./assets/fortune-final/08.jpg" alt="" /></figure>
+            <figure class="fan-card fan-three"><img src="./assets/fortune-final/16.jpg" alt="" /></figure>
+            <figure class="fan-card fan-four"><img src="./assets/fortune-final/20.jpg" alt="" /></figure>
+            <figure class="fan-card fan-five"><img src="./assets/fortune-final/32.jpg" alt="" /></figure>
+            <figure class="fan-card fan-six"><img src="./assets/fortune-final/36.jpg" alt="" /></figure>
+          </div>
+
+          <div class="fortune-machine" id="fortuneMachine" aria-hidden="true">
+            <div class="sticks">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="canister-lip"></div>
+            <div class="canister">
+              <span class="canister-knot"></span>
+              <span class="canister-seal">福</span>
+              <span class="canister-year">2027</span>
+              <span class="canister-pattern pattern-top">好运</span>
+              <span class="canister-pattern pattern-bottom">上上签</span>
+            </div>
+          </div>
+          <div class="stage-marquee" aria-hidden="true">
+            <span>GOOD FORTUNE · NEW YEAR BLESSING · GOOD FORTUNE · NEW YEAR BLESSING · </span>
+          </div>
+
+          <p class="zero-step">
+            <strong>财运签 · 健康签 · 事业签</strong>
+            <span>摇一摇，随机揭晓</span>
+          </p>
+          <p class="live-wish" id="liveWish" hidden>
+            <i aria-hidden="true"></i>
+            <span id="liveWishText"></span>
+          </p>
+
+          <button class="draw-btn" id="drawButton" type="button">
+            <span class="draw-btn-shine" aria-hidden="true"></span>
+            <span class="draw-btn-inner">
+              <svg class="ui-icon draw-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"></path>
+                <path d="M5 3v4"></path>
+                <path d="M3 5h4"></path>
+                <path d="M19 17v4"></path>
+                <path d="M17 19h4"></path>
+              </svg>
+              <span class="draw-btn-copy">
+                <span class="draw-btn-main">抽一支新年好运签</span>
+                <span class="draw-btn-sub">点一下，看看抽到什么</span>
+              </span>
+            </span>
+          </button>
+          <p class="draw-status" id="drawStatus" aria-live="polite">点一下，开始抽签</p>
+        </div>
+      </section>
+
+      <section class="blessing-strip" aria-label="祝福理念">
+        <div>
+          <span class="strip-kicker">抽到喜欢的那支，就让它留下来</span>
+          <p>
+            保存成图片，随时再看；也可以直接送给朋友，让 TA 也来抽一支。下一次想抽，就回到签筒继续摇。
+          </p>
+        </div>
+        <span class="strip-seal" aria-hidden="true">上<br />上<br />签</span>
+      </section>
+    </main>
+
+    <section class="result-layer" id="resultLayer" aria-hidden="true" aria-labelledby="resultTitle">
+      <div class="result-shell">
+        <header class="result-header">
+          <div>
+            <p class="result-eyebrow">2027 羊年好运签 · 已揭晓</p>
+            <h2 id="resultTitle">这支签，归你了</h2>
+          </div>
+          <button class="round-close" id="closeResult" type="button" aria-label="关闭签文">×</button>
+        </header>
+
+        <div class="result-layout">
+          <div class="scroll-wrap">
+            <div class="scroll-rod rod-top" aria-hidden="true"></div>
+            <figure class="scroll-poster" id="scrollPoster">
+              <img id="resultImage" src="" alt="" />
+              <figcaption class="poster-personal" id="posterPersonal"></figcaption>
+            </figure>
+            <div class="scroll-rod rod-bottom" aria-hidden="true"></div>
+          </div>
+
+          <aside class="result-panel">
+            <div class="result-badges">
+              <span class="collection-name-badge grade-gold" id="resultCollectionName">典藏金签</span>
+              <span class="tier-badge" id="resultTier">上上签</span>
+              <span class="category-badge" id="resultCategory">学业成长</span>
+            </div>
+            <p class="result-number" id="resultNumber">你的 2027 好运签</p>
+            <details class="scene-details">
+              <summary>
+                <span id="resultScene">财运签</span>
+                <span>看看同场景签名</span>
+              </summary>
+              <p id="resultSceneNames">金玉满堂 · 财运亨通 · 招财进宝 · 财源广进 · 招财纳福 · 日进斗金</p>
+            </details>
+            <h3 id="resultBlessingTitle">步步高升</h3>
+            <blockquote id="resultMessage">愿你学新东西一学就会，每一步都有小成就。</blockquote>
+            <p class="result-note">喜欢就保存。也可以送给朋友，让 TA 也来抽一支。</p>
+
+            <div class="result-actions">
+              <button class="primary-action" id="shareCardButton" type="button">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path>
+                  <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path>
+                  <path d="M7 3v4a1 1 0 0 0 1 1h7"></path>
+                </svg>
+                <span id="shareCardLabel">保存好运签</span>
+              </button>
+              <button class="secondary-action" id="copyBlessingButton" type="button">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                复制这段祝福
+              </button>
+            </div>
+            <p class="action-feedback" id="actionFeedback" aria-live="polite"></p>
+
+            <div class="share-loop">
+              <div class="qr-frame">
+                <img id="shareQr" alt="扫码打开页面，抽一支新年好运签" />
+              </div>
+              <div>
+                <strong>把好运也送给朋友</strong>
+                <p>长按二维码，或把上面的好运签发给 TA，让 TA 来抽一支。</p>
+              </div>
+            </div>
+
+            <button class="draw-again-btn" id="drawAgainButton" type="button">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              再抽一支
+              <span aria-hidden="true">→</span>
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="image-sheet" id="imageSheet" aria-hidden="true" aria-labelledby="imageSheetTitle">
+      <div class="image-sheet-card">
+        <header class="image-sheet-header">
+          <div>
+            <small>保存或分享</small>
+            <h2 id="imageSheetTitle">这份好运签，已经做好了</h2>
+          </div>
+          <button class="round-close" id="closeImageSheet" type="button" aria-label="关闭图片预览">×</button>
+        </header>
+        <div class="image-sheet-scroll">
+          <img id="sharePreviewImage" src="" alt="保存或分享的新年好运签图片" />
+        </div>
+        <p class="image-sheet-hint" id="imageSheetHint">
+          手机上长按图片，选择“保存图片”或“发送给朋友”
+        </p>
+        <div class="image-sheet-actions">
+          <button class="primary-action" id="downloadShareImage" type="button">保存到手机</button>
+          <button class="secondary-action" id="nativeShareImage" type="button">分享到微信 / 更多</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="drawer-layer" id="collectionLayer" aria-hidden="true">
+      <button class="drawer-backdrop" id="closeCollectionBackdrop" type="button" aria-label="关闭我的签匣"></button>
+      <aside class="collection-drawer" role="dialog" aria-modal="true" aria-labelledby="collectionTitle">
+        <header class="drawer-header">
+          <div>
+            <p>COLLECTION</p>
+            <h2 id="collectionTitle">我的签匣</h2>
+          </div>
+          <button class="round-close" id="closeCollection" type="button" aria-label="关闭我的签匣">×</button>
+        </header>
+        <p class="collection-intro">抽到的好运签，都会收在这里。</p>
+        <div class="collection-grid" id="collectionGrid"></div>
+      </aside>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <canvas id="shareCanvas" hidden></canvas>
+    <audio id="backgroundMusic" preload="metadata" loop playsinline>
+      <source src="./assets/audio/yangnian-climax.mp3" type="audio/mpeg" />
+    </audio>
+    <script src="./assets/vendor/qrcode.js" defer></script>
+    <script src="./assets/vendor/canvas-confetti.js" defer></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

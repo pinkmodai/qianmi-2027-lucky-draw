@@ -1,0 +1,41 @@
+<view wx:if="{{fortune}}" class="result-page">
+  <view class="result-top">
+    <text class="result-kicker">2027 羊年好运签 · 已揭晓</text>
+    <text class="result-heading">这支签，归你了</text>
+  </view>
+
+  <view class="poster-frame">
+    <view class="rod"></view>
+    <view class="poster-card">
+      <image class="poster" src="{{fortune.image}}" mode="widthFix" show-menu-by-longpress="{{true}}" />
+      <view class="poster-caption">这支好运签，也送给你</view>
+    </view>
+    <view class="rod"></view>
+  </view>
+
+  <view class="result-content">
+    <view class="badges">
+      <text class="badge badge-gold">{{fortune.collection}}</text>
+      <text class="badge badge-tier">{{fortune.tier}}</text>
+      <text class="badge badge-scene">{{fortune.sceneKey}}</text>
+    </view>
+
+    <view class="scene-line">
+      <text class="scene-label">{{fortune.sceneKey}}签</text>
+      <text class="scene-names">{{sceneNamesText}}</text>
+    </view>
+
+    <text class="fortune-title">{{fortune.name}}</text>
+    <text class="fortune-message">{{fortune.message}}</text>
+    <text class="fortune-note">喜欢就保存。也可以送给朋友，让 TA 也来抽一支。</text>
+
+    <view class="actions">
+      <button class="action primary" bindtap="saveImage">保存好运签</button>
+      <button class="action secondary" bindtap="copyBlessing">复制这段祝福</button>
+      <button class="action secondary" open-type="share">把好运送给朋友</button>
+    </view>
+
+    <button class="again" bindtap="drawAgain">再抽一支　→</button>
+    <text class="timeline-tip">想发朋友圈，请点右上角「···」选择分享到朋友圈。</text>
+  </view>
+</view>
