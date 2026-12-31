@@ -1,4 +1,4 @@
-const CACHE_NAME = "ssq-blindbox-v42";
+const CACHE_NAME = "ssq-blindbox-v43";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -11,14 +11,8 @@ const CORE_ASSETS = [
   "./manifest.webmanifest",
   "./assets/icon.svg",
   "./assets/brand/qianmi-horizontal.png",
-  "./assets/fonts/MaShanZheng-Regular-v18.ttf",
-  "./assets/fonts/SmileySans-Oblique.woff2",
   "./assets/vendor/qrcode.js",
   "./assets/vendor/canvas-confetti.js",
-  ...Array.from({ length: 36 }, (_, index) => {
-    const id = String(index + 1).padStart(2, "0");
-    return `./assets/fortune-final/${id}.jpg`;
-  }),
 ];
 
 self.addEventListener("install", (event) => {
